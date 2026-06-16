@@ -7,7 +7,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -67,9 +66,6 @@ fun Sidebar(
     val dividerColor = if (isDayMode) Color(0xFFCCCCCC) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f)
     val density      = LocalDensity.current
     val slotSizePx   = with(density) { SLOT_SIZE.toPx() }
-    val addShortcutOffset = with(density) {
-        (slotSizePx * (settings.shortcuts.size / 2f + 0.5f)).toDp()
-    }
 
     var actionSheetSlot by remember { mutableStateOf<Int?>(null) }
     var iconPickerSlot  by remember { mutableStateOf<Int?>(null) }
@@ -97,35 +93,54 @@ fun Sidebar(
             val isDragging  = (index == draggingIndex)
             val translation = if (isDragging) dragOffsetPx else slotTranslation(index)
 
-            ShortcutSlot(
-                shortcut        = shortcut,
-                accent          = accent,
-                resolvedIcon    = if (shortcut.packageName.isNotEmpty())
-                                      installedIconFor(shortcut.packageName) else null,
-                isDragging      = isDragging,
-                dragTranslation = translation,
-                isHorizontal    = isHorizontal,
-                onClick         = { onShortcutClick(index) },
-                onLongPress     = {
-                    if (shortcut.packageName.isNotEmpty()) {
-                        actionSheetSlot = index
-                    } else {
-                        onShortcutLongPress(index)
+            Box {
+                ShortcutSlot(
+                    shortcut        = shortcut,
+                    accent          = accent,
+                    resolvedIcon    = if (shortcut.packageName.isNotEmpty())
+                                          installedIconFor(shortcut.packageName) else null,
+                    isDragging      = isDragging,
+                    dragTranslation = translation,
+                    isHorizontal    = isHorizontal,
+                    onClick         = { onShortcutClick(index) },
+                    onLongPress     = {
+                        if (shortcut.packageName.isNotEmpty()) {
+                            actionSheetSlot = index
+                        } else {
+                            onShortcutLongPress(index)
+                        }
+                    },
+                    onDragStart = {
+                        draggingIndex = index
+                        dragOffsetPx  = 0f
+                    },
+                    onDragDelta = { d -> dragOffsetPx += d },
+                    onDragEnd   = {
+                        val from = draggingIndex
+                        val to   = dragTargetIndex()
+                        if (from >= 0 && to != from) onReorder(from, to)
+                        draggingIndex = -1
+                        dragOffsetPx  = 0f
                     }
-                },
-                onDragStart = {
-                    draggingIndex = index
-                    dragOffsetPx  = 0f
-                },
-                onDragDelta = { d -> dragOffsetPx += d },
-                onDragEnd   = {
-                    val from = draggingIndex
-                    val to   = dragTargetIndex()
-                    if (from >= 0 && to != from) onReorder(from, to)
-                    draggingIndex = -1
-                    dragOffsetPx  = 0f
-                }
-            )
+                )
+                ShortcutActionMenu(
+                    expanded = actionSheetSlot == index,
+                    accent = accent,
+                    onChangeApp = {
+                        actionSheetSlot = null
+                        onShortcutLongPress(index)
+                    },
+                    onCustomizeIcon = {
+                        actionSheetSlot = null
+                        iconPickerSlot = index
+                    },
+                    onRemove = {
+                        actionSheetSlot = null
+                        onShortcutRemove(index)
+                    },
+                    onDismiss = { actionSheetSlot = null }
+                )
+            }
         }
     }
 
@@ -166,20 +181,23 @@ fun Sidebar(
                 .height(56.dp)
                 .background(sidebarBg)
         ) {
-            Box(
+            BoxWithConstraints(
                 modifier = Modifier
                     .align(Alignment.Center)
                     .fillMaxHeight()
                     .fillMaxWidth()
                     .padding(horizontal = 150.dp)
             ) {
+                val shortcutStripWidth = SLOT_SIZE * settings.shortcuts.size.toFloat()
+                val addShortcutOffset = shortcutStripWidth / 2f + SLOT_SIZE / 2f
+
                 // Real shortcuts stay centered on their own. The add button is
                 // overlaid to the right so it does not shift shortcut alignment.
                 Row(
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .fillMaxHeight()
-                        .horizontalScroll(rememberScrollState()),
+                        .width(shortcutStripWidth)
+                        .fillMaxHeight(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     shortcutsContent()
@@ -240,26 +258,6 @@ fun Sidebar(
             navButtons()
             Spacer(Modifier.height(4.dp))
         }
-    }
-
-    // ── Action sheet dialog ──────────────────────────────────────────────────
-    actionSheetSlot?.let { slot ->
-        ShortcutActionDialog(
-            accent      = accent,
-            onChangeApp = {
-                actionSheetSlot = null
-                onShortcutLongPress(slot)
-            },
-            onCustomizeIcon = {
-                actionSheetSlot = null
-                iconPickerSlot = slot
-            },
-            onRemove = {
-                actionSheetSlot = null
-                onShortcutRemove(slot)
-            },
-            onDismiss = { actionSheetSlot = null }
-        )
     }
 
     // ── Icon picker dialog ───────────────────────────────────────────────────
@@ -348,8 +346,7 @@ private fun ShortcutSlot(
                 alpha = if (isDragging) 0.55f else 1f
             }
             .combinedClickable(
-                onClick     = { currentOnClick() },
-                onLongClick = { }
+                onClick = { currentOnClick() }
             )
             .pointerInput(isHorizontal) {
                 var longPressTriggered = false
@@ -430,43 +427,34 @@ private fun ShortcutSlot(
 }
 
 @Composable
-private fun ShortcutActionDialog(
+private fun ShortcutActionMenu(
+    expanded: Boolean,
     accent: Color,
     onChangeApp: () -> Unit,
     onCustomizeIcon: () -> Unit,
     onRemove: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .clip(RoundedCornerShape(4.dp))
-                .background(Color(0xFF111111))
-                .border(1.dp, Color(0xFF1E1E1E), RoundedCornerShape(4.dp))
-                .padding(vertical = 4.dp)
-                .width(180.dp)
-        ) {
-            ActionRow("CHANGE APP",     Icons.Default.SwapHoriz, accent, onChangeApp)
-            HorizontalDivider(color = Color(0xFF1A1A1A))
-            ActionRow("CUSTOMIZE ICON", Icons.Default.Palette,   accent, onCustomizeIcon)
-            HorizontalDivider(color = Color(0xFF1A1A1A))
-            ActionRow("REMOVE",         Icons.Default.Delete,     Color(0xFF993333), onRemove)
-        }
-    }
-}
-
-@Composable
-private fun ActionRow(label: String, icon: ImageVector, tint: Color, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismiss,
+        modifier = Modifier.width(190.dp)
     ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(16.dp))
-        Text(label, color = tint, fontSize = 10.sp, letterSpacing = 1.sp)
+        DropdownMenuItem(
+            text = { Text("Change app", fontSize = 13.sp) },
+            leadingIcon = { Icon(Icons.Default.SwapHoriz, null, tint = accent) },
+            onClick = onChangeApp
+        )
+        DropdownMenuItem(
+            text = { Text("Customize icon", fontSize = 13.sp) },
+            leadingIcon = { Icon(Icons.Default.Palette, null, tint = accent) },
+            onClick = onCustomizeIcon
+        )
+        DropdownMenuItem(
+            text = { Text("Remove", fontSize = 13.sp) },
+            leadingIcon = { Icon(Icons.Default.Delete, null, tint = Color(0xFF993333)) },
+            onClick = onRemove
+        )
     }
 }
 
