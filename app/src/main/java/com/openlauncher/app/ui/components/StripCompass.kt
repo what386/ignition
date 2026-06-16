@@ -50,7 +50,7 @@ fun StripCompass(
             val labelY = size.height * 0.18f
             val visibleDegrees = 120f
             val pxPerDegree = size.width / visibleDegrees
-            val edgeFadeWidth = size.width * 0.18f
+            val edgeFadeWidth = size.width * 0.34f
 
             drawLine(
                 color = lineColor,
@@ -131,9 +131,9 @@ fun StripCompass(
 
         Column(
             modifier = Modifier
-                .align(Alignment.BottomStart)
+                .align(Alignment.CenterStart)
                 .widthIn(max = 220.dp)
-                .padding(horizontal = 10.dp, vertical = 2.dp),
+                .padding(horizontal = 10.dp),
             verticalArrangement = Arrangement.spacedBy(1.dp),
             horizontalAlignment = Alignment.Start
         ) {
@@ -148,9 +148,9 @@ fun StripCompass(
             accent = accent,
             isDayMode = isDayMode,
             modifier = Modifier
-                .align(Alignment.BottomEnd)
+                .align(Alignment.CenterEnd)
                 .widthIn(max = 180.dp)
-                .padding(horizontal = 10.dp, vertical = 2.dp)
+                .padding(horizontal = 10.dp)
         )
     }
 }
