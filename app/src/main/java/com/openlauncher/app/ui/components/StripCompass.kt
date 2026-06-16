@@ -51,6 +51,8 @@ fun StripCompass(
             val visibleDegrees = 120f
             val pxPerDegree = size.width / visibleDegrees
             val edgeFadeWidth = size.width * 0.34f
+            val leftTransparentInset = 110.dp.toPx()
+            val rightTransparentInset = 90.dp.toPx()
 
             drawLine(
                 color = lineColor,
@@ -70,7 +72,13 @@ fun StripCompass(
                 if (abs(delta) > visibleDegrees / 2f + 12f) continue
 
                 val x = centerX + delta * pxPerDegree
-                val edgeAlpha = edgeAlpha(x, size.width, edgeFadeWidth)
+                val edgeAlpha = edgeAlpha(
+                    x = x,
+                    width = size.width,
+                    fadeWidth = edgeFadeWidth,
+                    leftTransparentInset = leftTransparentInset,
+                    rightTransparentInset = rightTransparentInset
+                )
                 if (edgeAlpha <= 0f) continue
 
                 val normalizedDeg = target.normalizeDegrees().roundToInt().floorMod(360)
@@ -187,9 +195,15 @@ private fun angularDelta(target: Float, current: Float): Float {
     return delta
 }
 
-private fun edgeAlpha(x: Float, width: Float, fadeWidth: Float): Float {
-    val left = (x / fadeWidth).coerceIn(0f, 1f)
-    val right = ((width - x) / fadeWidth).coerceIn(0f, 1f)
+private fun edgeAlpha(
+    x: Float,
+    width: Float,
+    fadeWidth: Float,
+    leftTransparentInset: Float,
+    rightTransparentInset: Float
+): Float {
+    val left = ((x - leftTransparentInset) / (fadeWidth - leftTransparentInset)).coerceIn(0f, 1f)
+    val right = ((width - x - rightTransparentInset) / (fadeWidth - rightTransparentInset)).coerceIn(0f, 1f)
     return minOf(left, right)
 }
 
