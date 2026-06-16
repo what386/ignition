@@ -92,6 +92,10 @@ fun Sidebar(
         settings.shortcuts.forEachIndexed { index, shortcut ->
             val isDragging  = (index == draggingIndex)
             val translation = if (isDragging) dragOffsetPx else slotTranslation(index)
+            val hasShortcut = shortcut.packageName.isNotEmpty() ||
+                shortcut.label.isNotEmpty() ||
+                shortcut.isDefault ||
+                shortcut.customIconOverride != null
 
             Box {
                 ShortcutSlot(
@@ -104,7 +108,7 @@ fun Sidebar(
                     isHorizontal    = isHorizontal,
                     onClick         = { onShortcutClick(index) },
                     onLongPress     = {
-                        if (shortcut.packageName.isNotEmpty()) {
+                        if (hasShortcut) {
                             actionSheetSlot = index
                         } else {
                             onShortcutLongPress(index)
@@ -289,8 +293,7 @@ private fun AddShortcutButton(
     modifier: Modifier = Modifier
 ) {
     val isDayMode = LocalDayMode.current
-    val borderColor = if (isDayMode) Color(0xFFBBBBBB) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.14f)
-    val iconColor = if (isDayMode) Color(0xFF666666) else accent.copy(alpha = 0.72f)
+    val iconColor = if (isDayMode) Color(0xFF777777) else Color(0xFF3A3A3A)
 
     Box(
         contentAlignment = Alignment.Center,
@@ -305,7 +308,6 @@ private fun AddShortcutButton(
             modifier = Modifier
                 .size(32.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .border(1.dp, borderColor, RoundedCornerShape(16.dp))
                 .clickable(onClick = onClick)
         ) {
             Icon(

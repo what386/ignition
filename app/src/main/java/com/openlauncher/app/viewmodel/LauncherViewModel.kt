@@ -8,7 +8,6 @@ import com.openlauncher.app.data.DayNightMode
 import com.openlauncher.app.data.DefaultShortcutIcon
 import com.openlauncher.app.data.SettingsRepository
 import com.openlauncher.app.data.ShortcutConfig
-import com.openlauncher.app.data.defaultShortcuts
 import com.openlauncher.app.util.SunriseSunset
 import com.openlauncher.app.model.AppInfo
 import com.openlauncher.app.model.NavDestination
@@ -75,11 +74,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun removeShortcut(slot: Int) {
         updateSettings {
-            copy(shortcuts = shortcuts.toMutableList().also { list ->
-                if (slot in list.indices) {
-                    list[slot] = defaultShortcuts().getOrNull(slot) ?: ShortcutConfig()
-                }
-            })
+            if (slot !in shortcuts.indices) this
+            else {
+                val updated = shortcuts.toMutableList().also { list -> list.removeAt(slot) }
+                copy(shortcuts = updated.ifEmpty { listOf(ShortcutConfig()) })
+            }
         }
     }
 
