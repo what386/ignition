@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -51,11 +52,27 @@ fun StripCompass(
             val visibleDegrees = 120f
             val pxPerDegree = size.width / visibleDegrees
             val edgeFadeWidth = size.width * 0.34f
-            val leftTransparentInset = 110.dp.toPx()
-            val rightTransparentInset = 90.dp.toPx()
+            val fadeExtension = 30.dp.toPx()
+            val leftTransparentInset = (110.dp.toPx() - fadeExtension).coerceAtLeast(0f)
+            val rightTransparentInset = (90.dp.toPx() - fadeExtension).coerceAtLeast(0f)
+            val leftTransparentStop = (leftTransparentInset / size.width).coerceIn(0f, 1f)
+            val leftOpaqueStop = (edgeFadeWidth / size.width).coerceIn(0f, 1f)
+            val rightOpaqueStop = ((size.width - edgeFadeWidth) / size.width).coerceIn(0f, 1f)
+            val rightTransparentStop = ((size.width - rightTransparentInset) / size.width).coerceIn(0f, 1f)
 
             drawLine(
-                color = lineColor,
+                brush = Brush.horizontalGradient(
+                    colorStops = arrayOf(
+                        0f to Color.Transparent,
+                        leftTransparentStop to Color.Transparent,
+                        leftOpaqueStop to lineColor,
+                        rightOpaqueStop to lineColor,
+                        rightTransparentStop to Color.Transparent,
+                        1f to Color.Transparent
+                    ),
+                    startX = 0f,
+                    endX = size.width
+                ),
                 start = Offset(0f, baselineY),
                 end = Offset(size.width, baselineY),
                 strokeWidth = 1.dp.toPx()
