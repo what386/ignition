@@ -5,7 +5,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -210,8 +209,6 @@ private fun RadioDeck(
 ) {
     val contentColor = if (isDayMode) Color(0xFF111111) else MaterialTheme.colorScheme.onBackground
     val dimColor     = if (isDayMode) Color(0xFF444444) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
-    val borderColor  = if (isDayMode) Color(0xFF777777) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.15f)
-
     if (hardwareRadio == null) {
         // No real tuner detected — be honest about it instead of simulating one
         Column(
@@ -239,8 +236,8 @@ private fun RadioDeck(
             Box(
                 modifier = Modifier
                     .height(26.dp)
-                    .border(1.dp, accent.copy(alpha = 0.6f), RoundedCornerShape(3.dp))
                     .clip(RoundedCornerShape(3.dp))
+                    .background(accent.copy(alpha = 0.12f))
                     .clickable { onAssignRadio() }
                     .padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center
@@ -294,7 +291,6 @@ private fun RadioDeck(
                                 .height(22.dp)
                                 .clip(RoundedCornerShape(3.dp))
                                 .background(if (active) chipActiveBg else chipInactiveBg)
-                                .border(1.dp, if (active) borderColor else borderColor.copy(alpha = 0.5f), RoundedCornerShape(3.dp))
                                 .clickable { if (b == "AM") onRadioSwitchAm() else onRadioCycleFm() }
                                 .padding(horizontal = 8.dp),
                             contentAlignment = Alignment.Center
@@ -315,7 +311,6 @@ private fun RadioDeck(
                         .height(22.dp)
                         .clip(RoundedCornerShape(3.dp))
                         .background(chipActiveBg)
-                        .border(1.dp, borderColor, RoundedCornerShape(3.dp))
                         .padding(horizontal = 8.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -333,7 +328,6 @@ private fun RadioDeck(
                     .size(34.dp)
                     .clip(CircleShape)
                     .background(if (powerOn) chipActiveBg else chipInactiveBg)
-                    .border(1.5.dp, borderColor, CircleShape)
                     .clickable {
                         if (powerOn) { onStopHardwareRadio(); isManuallyOff = true }
                         else { onLaunchHardwareRadio(); isManuallyOff = false }
@@ -381,19 +375,19 @@ private fun RadioDeck(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             RadioFlatButton(
                 label = "◄ SEEK", enabled = powerOn, active = false,
-                accent = accent, borderColor = borderColor, dimColor = dimColor,
+                accent = accent, dimColor = dimColor,
                 modifier = Modifier.weight(1f),
                 onClick = onRadioSeekDown
             )
             RadioFlatButton(
                 label = "OPEN", enabled = true, active = false,
-                accent = accent, borderColor = borderColor, dimColor = dimColor,
+                accent = accent, dimColor = dimColor,
                 modifier = Modifier.weight(1f),
                 onClick = onLaunchHardwareRadio
             )
             RadioFlatButton(
                 label = "SEEK ►", enabled = powerOn, active = false,
-                accent = accent, borderColor = borderColor, dimColor = dimColor,
+                accent = accent, dimColor = dimColor,
                 modifier = Modifier.weight(1f),
                 onClick = onRadioSeekUp
             )
@@ -419,12 +413,6 @@ private fun RadioDeck(
                         isTuned              -> accent.copy(alpha = 0.12f)
                         else                 -> Color.Transparent
                     }
-                    val presetBorderColor = when {
-                        isTuned && isDayMode -> Color(0xFF222222)
-                        isTuned              -> accent
-                        isDayMode            -> Color(0xFFCCCCCC)
-                        else                 -> Color(0xFF1D2024)
-                    }
                     val presetNumColor = when {
                         isTuned && isDayMode -> Color.White
                         isTuned              -> accent
@@ -441,7 +429,6 @@ private fun RadioDeck(
                         modifier = Modifier
                             .weight(1f)
                             .height(28.dp)
-                            .border(1.dp, presetBorderColor, RoundedCornerShape(2.dp))
                             .clip(RoundedCornerShape(2.dp))
                             .background(presetBg)
                             .combinedClickable(
@@ -482,7 +469,6 @@ private fun RadioFlatButton(
     enabled: Boolean,
     active: Boolean,
     accent: Color,
-    borderColor: Color,
     dimColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -490,7 +476,6 @@ private fun RadioFlatButton(
     Box(
         modifier = modifier
             .height(28.dp)
-            .border(1.dp, if (active) accent else borderColor, RoundedCornerShape(3.dp))
             .clip(RoundedCornerShape(3.dp))
             .background(if (active) accent.copy(alpha = 0.15f) else Color.Transparent)
             .clickable(enabled = enabled) { onClick() },

@@ -41,7 +41,7 @@ fun TelemetryWidget(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            CompassTape(
+            CompassStrip(
                 bearing   = bearing,
                 accent    = accent,
                 isDayMode = isDayMode,
@@ -112,7 +112,7 @@ fun TelemetryWidget(
 }
 
 @Composable
-private fun CompassTape(
+fun CompassStrip(
     bearing: Float,
     accent: Color,
     isDayMode: Boolean,

@@ -65,14 +65,10 @@ class MainActivity : ComponentActivity() {
             val nav            by vm.nav.collectAsStateWithLifecycle()
             val apps        by vm.apps.collectAsStateWithLifecycle()
             val appsLoading by vm.appsLoading.collectAsStateWithLifecycle()
-            val nowPlaying  by vm.nowPlaying.collectAsStateWithLifecycle()
-            val weather     by vm.weather.collectAsStateWithLifecycle()
-            val location    by vm.location.collectAsStateWithLifecycle()
             val bearing     by vm.compassBearing.collectAsStateWithLifecycle()
             val isWifi      by vm.isWifi.collectAsStateWithLifecycle()
             val isData      by vm.isData.collectAsStateWithLifecycle()
             val isDayModeVM by vm.isDayMode.collectAsStateWithLifecycle()
-            val hardwareRadio by vm.hardwareRadio.collectAsStateWithLifecycle()
             val systemIsDark = isSystemInDarkTheme()
             val isDayMode = if (settings.dayNightMode == DayNightMode.SYSTEM) !systemIsDark else isDayModeVM
             val pickerSlot      by vm.shortcutPickerSlot.collectAsStateWithLifecycle()
@@ -191,31 +187,10 @@ class MainActivity : ComponentActivity() {
                                 when (destination) {
                                     NavDestination.HOME -> HomeScreen(
                                         settings            = settings,
-                                        weather             = weather,
-                                        nowPlaying          = nowPlaying,
-                                        location            = location,
                                         bearing             = bearing,
                                         isWifi              = isWifi,
                                         isData              = isData,
-                                        isDayMode           = isDayMode,
-                                        onPlayPause         = vm::playPause,
-                                        onNext              = vm::skipNext,
-                                        onPrev              = vm::skipPrev,
-                                        onLaunchCarPlay     = { vm.launchApp(settings.carPlayPackage) },
-                                        onLaunchAndroidAuto = { vm.launchApp(settings.androidAutoPackage) },
-                                        onTapNowPlaying     = {
-                                            val pkg = nowPlaying?.controller?.packageName
-                                            if (!pkg.isNullOrEmpty()) vm.launchApp(pkg)
-                                        },
-                                        hardwareRadio         = hardwareRadio,
-                                        onLaunchHardwareRadio = { vm.launchHardwareRadioApp() },
-                                        onStopHardwareRadio   = { vm.stopHardwareRadioApp() },
-                                        onRadioSeekUp         = { vm.radioSeekUp() },
-                                        onRadioSeekDown       = { vm.radioSeekDown() },
-                                        onRadioCycleFm        = { vm.radioCycleFm() },
-                                        onRadioSwitchAm       = { vm.radioSwitchAm() },
-                                        onRadioTune           = { band, freq -> vm.radioTune(band, freq) },
-                                        onAssignRadio         = { vm.startRadioPicker() }
+                                        isDayMode           = isDayMode
                                     )
 
                                     NavDestination.APP_LIBRARY -> AppLibraryScreen(

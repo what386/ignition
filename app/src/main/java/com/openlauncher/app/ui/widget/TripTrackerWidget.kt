@@ -2,7 +2,6 @@ package com.openlauncher.app.ui.widget
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -38,7 +37,6 @@ fun TripTrackerWidget(
     val dimDisplayColor = if (isDayMode) Color(0xFF111111).copy(alpha = 0.08f) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f)
     
     val lcdBg = Color.Transparent
-    val lcdBorder = if (isDayMode) Color(0xFFCCCCCC) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground.copy(alpha = 0.12f)
     
     val labelColor = if (isDayMode) Color(0xFF888888) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground.copy(alpha = 0.30f)
     
@@ -188,7 +186,6 @@ fun TripTrackerWidget(
                 .weight(1f)
                 .clip(RoundedCornerShape(6.dp))
                 .background(lcdBg)
-                .border(1.dp, lcdBorder, RoundedCornerShape(6.dp))
                 .drawBehind {
                     val dotColor = displayColor.copy(alpha = 0.02f)
                     val dotSize = 1.dp.toPx()
@@ -597,7 +594,6 @@ private fun TeTactileButton(
         if (isDayMode) Color(0xFFE5E7EB) else Color(0xFF1D2024)
     }
     
-    val buttonBorder = if (isDayMode) Color(0xFFD1D5DB) else Color(0xFF2E3238)
     val dotColor = if (active) {
         if (isDayMode) Color.White else Color.Black
     } else {
@@ -624,7 +620,6 @@ private fun TeTactileButton(
                 .size(30.dp)
                 .clip(CircleShape)
                 .background(buttonBg)
-                .border(1.dp, buttonBorder, CircleShape)
                 .clickable(enabled = enabled) { onClick() },
             contentAlignment = Alignment.Center
         ) {
@@ -638,4 +633,3 @@ private fun TeTactileButton(
         }
     }
 }
-
