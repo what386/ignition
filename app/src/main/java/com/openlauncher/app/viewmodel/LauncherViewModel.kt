@@ -75,6 +75,13 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         _nav.value = NavDestination.HOME
     }
 
+    fun addShortcut(app: AppInfo) {
+        updateSettings {
+            if (shortcuts.any { it.packageName == app.packageName }) this
+            else copy(shortcuts = shortcuts + ShortcutConfig(packageName = app.packageName, label = app.appName))
+        }
+    }
+
     fun removeShortcut(slot: Int) {
         updateSettings {
             copy(shortcuts = shortcuts.toMutableList().also { list ->
@@ -301,6 +308,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun loadInstalledApps() = appCatalog.loadInstalledApps()
     fun launchApp(packageName: String) = appCatalog.launchApp(packageName)
+    fun requestUninstall(packageName: String) = appCatalog.requestUninstall(packageName)
 
     // ── Now Playing ───────────────────────────────────────────────────────────
     val nowPlaying: StateFlow<NowPlayingState?> = MediaListenerService.nowPlaying

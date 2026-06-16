@@ -2,6 +2,7 @@ package com.openlauncher.app.viewmodel
 
 import android.app.Application
 import android.content.Intent
+import android.net.Uri
 import com.openlauncher.app.model.AppInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -61,7 +62,15 @@ internal class AppCatalogController(
                     setClassName(ai.packageName, ai.name)
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 }
-            }
+        }
         intent?.let { application.startActivity(it) }
+    }
+
+    fun requestUninstall(packageName: String) {
+        runCatching {
+            val intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:$packageName"))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            application.startActivity(intent)
+        }
     }
 }

@@ -246,6 +246,8 @@ class MainActivity : ComponentActivity() {
                                         },
                                         accent              = accent,
                                         onAppClick          = { app -> vm.launchApp(app.packageName) },
+                                        onAddToSidebar      = { app -> vm.addShortcut(app) },
+                                        onUninstall         = { app -> vm.requestUninstall(app.packageName) },
                                         onPickerSelect      = { slot, app -> vm.assignShortcut(slot, app) },
                                         onCarPlaySelect     = { app -> vm.assignPickerApp(app) }
                                     )

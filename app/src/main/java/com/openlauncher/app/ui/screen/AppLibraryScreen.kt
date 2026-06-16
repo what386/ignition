@@ -2,13 +2,15 @@ package com.openlauncher.app.ui.screen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -44,6 +46,8 @@ fun AppLibraryScreen(
     carPlayPickerLabel: String = "CHOOSE CARPLAY APP",
     accent: Color,
     onAppClick: (AppInfo) -> Unit,
+    onAddToSidebar: (AppInfo) -> Unit,
+    onUninstall: (AppInfo) -> Unit,
     onPickerSelect: (Int, AppInfo) -> Unit,
     onCarPlaySelect: (AppInfo) -> Unit,
     modifier: Modifier = Modifier
@@ -180,63 +184,99 @@ fun AppLibraryScreen(
                 AppTile(
                     app     = app,
                     accent  = accent,
+                    actionsEnabled = !anyPickerMode,
                     onClick = {
                         when {
                             isCarPlayPickerMode            -> onCarPlaySelect(app)
                             isPickerMode && pickerSlot != null -> onPickerSelect(pickerSlot, app)
                             else                           -> onAppClick(app)
                         }
-                    }
+                    },
+                    onAddToSidebar = { onAddToSidebar(app) },
+                    onUninstall = { onUninstall(app) }
                 )
             }
         }
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun AppTile(
     app: AppInfo,
     accent: Color,
-    onClick: () -> Unit
+    actionsEnabled: Boolean,
+    onClick: () -> Unit,
+    onAddToSidebar: () -> Unit,
+    onUninstall: () -> Unit
 ) {
     val isDayMode  = LocalDayMode.current
     val tileBg     = if (isDayMode) Color(0xFFFFFFFF) else Color(0xFF0B0B0B)
     val tileBorder = if (isDayMode) Color(0xFFCCCCCC) else Color(0xFF1A1A1A)
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-        modifier = Modifier
-            .aspectRatio(1f)
-            .clip(TILE_RADIUS)
-            .background(tileBg)
-            .border(1.dp, tileBorder, TILE_RADIUS)
-            .clickable(onClick = onClick)
-            .padding(7.dp)
-    ) {
-        val bmp = remember(app.packageName) {
-            try { app.icon.toBitmap(80, 80) } catch (_: Exception) { null }
-        }
-        if (bmp != null) {
-            androidx.compose.foundation.Image(
-                painter            = BitmapPainter(bmp.asImageBitmap()),
-                contentDescription = app.appName,
-                modifier           = Modifier.size(40.dp)
-            )
-        } else {
-            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                Text(app.appName.take(1).uppercase(), color = accent, fontSize = 18.sp)
+    var menuOpen by remember { mutableStateOf(false) }
+
+    Box {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .aspectRatio(1f)
+                .clip(TILE_RADIUS)
+                .background(tileBg)
+                .border(1.dp, tileBorder, TILE_RADIUS)
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = { if (actionsEnabled) menuOpen = true }
+                )
+                .padding(7.dp)
+        ) {
+            val bmp = remember(app.packageName) {
+                try { app.icon.toBitmap(80, 80) } catch (_: Exception) { null }
             }
+            if (bmp != null) {
+                androidx.compose.foundation.Image(
+                    painter            = BitmapPainter(bmp.asImageBitmap()),
+                    contentDescription = app.appName,
+                    modifier           = Modifier.size(40.dp)
+                )
+            } else {
+                Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                    Text(app.appName.take(1).uppercase(), color = accent, fontSize = 18.sp)
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text          = app.appName.uppercase(),
+                style         = MaterialTheme.typography.labelSmall,
+                color         = if (isDayMode) Color(0xFF666666) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+                maxLines      = 1,
+                overflow      = TextOverflow.Ellipsis,
+                textAlign     = TextAlign.Center,
+                letterSpacing = 1.sp,
+                fontSize      = 8.sp
+            )
         }
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text          = app.appName.uppercase(),
-            style         = MaterialTheme.typography.labelSmall,
-            color         = if (isDayMode) Color(0xFF666666) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-            maxLines      = 1,
-            overflow      = TextOverflow.Ellipsis,
-            textAlign     = TextAlign.Center,
-            letterSpacing = 1.sp,
-            fontSize      = 8.sp
-        )
+
+        DropdownMenu(
+            expanded = menuOpen,
+            onDismissRequest = { menuOpen = false }
+        ) {
+            DropdownMenuItem(
+                text = { Text("Add to sidebar", fontSize = 13.sp) },
+                leadingIcon = { Icon(Icons.Default.PushPin, null, tint = accent) },
+                onClick = {
+                    menuOpen = false
+                    onAddToSidebar()
+                }
+            )
+            DropdownMenuItem(
+                text = { Text("Uninstall", fontSize = 13.sp) },
+                leadingIcon = { Icon(Icons.Default.Delete, null, tint = Color(0xFFCC4444)) },
+                onClick = {
+                    menuOpen = false
+                    onUninstall()
+                }
+            )
+        }
     }
 }
