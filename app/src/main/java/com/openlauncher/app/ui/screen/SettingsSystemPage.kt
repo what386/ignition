@@ -1,7 +1,5 @@
 package com.openlauncher.app.ui.screen
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -110,20 +108,6 @@ SettingsSection("GPS & Calibration") {
             modifier      = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
         )
     }
-}
-
-// ── Updates ──────────────────────────────────────────────────────────
-SettingsSection("Updates") {
-    SettingsButton(
-        label    = "Check for Updates",
-        sublabel = "View releases on GitHub",
-        icon     = Icons.Default.SystemUpdate,
-        accent   = accent,
-        onClick  = {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/dw2lam/openlauncher/releases"))
-            context.startActivity(intent)
-        }
-    )
 }
 
 // ── Maintenance ──────────────────────────────────────────────────────
