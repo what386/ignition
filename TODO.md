@@ -11,3 +11,6 @@
 - [ ] centralize widget metadata + active widget logic
       @created 2026-06-16 15:05
 
+- [ ] make failures visible instead of silent
+      @created 2026-06-16 15:05
+
