@@ -53,6 +53,7 @@ fun Sidebar(
     onNavigate: (NavDestination) -> Unit,
     onShortcutClick: (Int) -> Unit,
     onShortcutLongPress: (Int) -> Unit,
+    onAddShortcut: () -> Unit,
     onShortcutRemove: (Int) -> Unit,
     onShortcutSetIcon: (Int, DefaultShortcutIcon?) -> Unit,
     onReorder: (from: Int, to: Int) -> Unit,
@@ -66,6 +67,9 @@ fun Sidebar(
     val dividerColor = if (isDayMode) Color(0xFFCCCCCC) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f)
     val density      = LocalDensity.current
     val slotSizePx   = with(density) { SLOT_SIZE.toPx() }
+    val addShortcutOffset = with(density) {
+        (slotSizePx * (settings.shortcuts.size / 2f + 0.5f)).toDp()
+    }
 
     var actionSheetSlot by remember { mutableStateOf<Int?>(null) }
     var iconPickerSlot  by remember { mutableStateOf<Int?>(null) }
@@ -162,18 +166,32 @@ fun Sidebar(
                 .height(56.dp)
                 .background(sidebarBg)
         ) {
-            // Shortcuts centred, inset past the edge-pinned nav buttons and
-            // scrollable — an unbounded row ran beneath the nav buttons and off
-            // both screen edges once enough slots were added
-            Row(
+            Box(
                 modifier = Modifier
                     .align(Alignment.Center)
                     .fillMaxHeight()
+                    .fillMaxWidth()
                     .padding(horizontal = 150.dp)
-                    .horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically
             ) {
-                shortcutsContent()
+                // Real shortcuts stay centered on their own. The add button is
+                // overlaid to the right so it does not shift shortcut alignment.
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .fillMaxHeight()
+                        .horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    shortcutsContent()
+                }
+                AddShortcutButton(
+                    accent = accent,
+                    isHorizontal = true,
+                    onClick = onAddShortcut,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .offset(x = addShortcutOffset)
+                )
             }
 
             // Nav buttons pinned to one edge, Home always outermost
@@ -211,6 +229,11 @@ fun Sidebar(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 shortcutsContent()
+                AddShortcutButton(
+                    accent = accent,
+                    isHorizontal = false,
+                    onClick = onAddShortcut
+                )
             }
 
             HorizontalDivider(color = dividerColor)
@@ -251,6 +274,43 @@ fun Sidebar(
             },
             onDismiss = { iconPickerSlot = null }
         )
+    }
+}
+
+@Composable
+private fun AddShortcutButton(
+    accent: Color,
+    isHorizontal: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val isDayMode = LocalDayMode.current
+    val borderColor = if (isDayMode) Color(0xFFBBBBBB) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.14f)
+    val iconColor = if (isDayMode) Color(0xFF666666) else accent.copy(alpha = 0.72f)
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .then(
+                if (isHorizontal) Modifier.fillMaxHeight().width(SLOT_SIZE)
+                else Modifier.fillMaxWidth().height(SLOT_SIZE)
+            )
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(32.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .border(1.dp, borderColor, RoundedCornerShape(16.dp))
+                .clickable(onClick = onClick)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = "Add shortcut",
+                tint = iconColor,
+                modifier = Modifier.size(18.dp)
+            )
+        }
     }
 }
 

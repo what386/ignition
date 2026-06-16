@@ -169,6 +169,7 @@ class MainActivity : ComponentActivity() {
                                         }
                                     },
                                     onShortcutLongPress  = { slot -> vm.startShortcutPicker(slot) },
+                                    onAddShortcut        = { vm.startShortcutPicker(settings.shortcuts.size) },
                                     onShortcutRemove     = { slot -> vm.removeShortcut(slot) },
                                     onShortcutSetIcon    = { slot, icon -> vm.setShortcutIcon(slot, icon) },
                                     onReorder            = { from, to -> vm.reorderShortcut(from, to) }
