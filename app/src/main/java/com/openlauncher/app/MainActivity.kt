@@ -66,8 +66,6 @@ class MainActivity : ComponentActivity() {
             val apps        by vm.apps.collectAsStateWithLifecycle()
             val appsLoading by vm.appsLoading.collectAsStateWithLifecycle()
             val bearing     by vm.compassBearing.collectAsStateWithLifecycle()
-            val isWifi      by vm.isWifi.collectAsStateWithLifecycle()
-            val isData      by vm.isData.collectAsStateWithLifecycle()
             val isDayModeVM by vm.isDayMode.collectAsStateWithLifecycle()
             val systemIsDark = isSystemInDarkTheme()
             val isDayMode = if (settings.dayNightMode == DayNightMode.SYSTEM) !systemIsDark else isDayModeVM
@@ -188,8 +186,6 @@ class MainActivity : ComponentActivity() {
                                     NavDestination.HOME -> HomeScreen(
                                         settings            = settings,
                                         bearing             = bearing,
-                                        isWifi              = isWifi,
-                                        isData              = isData,
                                         isDayMode           = isDayMode
                                     )
 
@@ -265,7 +261,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        vm.refreshConnectivity()
         vm.refreshMedia()
     }
 

@@ -127,7 +127,7 @@ fun CompassStrip(
     Canvas(modifier = modifier) {
         val centerX = size.width / 2f
         val baselineY = size.height * 0.68f
-        val labelY = size.height * 0.33f
+        val labelY = size.height * 0.24f
         val visibleDegrees = 120f
         val pxPerDegree = size.width / visibleDegrees
         val edgeFadeWidth = size.width * 0.18f
@@ -161,6 +161,7 @@ fun CompassStrip(
                 isMajor    -> 16.dp.toPx()
                 else       -> 9.dp.toPx()
             }
+            val halfTickHeight = tickHeight / 2f
             val tickAlpha = edgeAlpha * when {
                 isCardinal -> 0.95f
                 isMajor    -> 0.70f
@@ -169,8 +170,8 @@ fun CompassStrip(
 
             drawLine(
                 color = (if (isCardinal || isMajor) majorColor else tickColor).copy(alpha = tickAlpha),
-                start = Offset(x, baselineY - tickHeight),
-                end = Offset(x, baselineY + 3.dp.toPx()),
+                start = Offset(x, baselineY - halfTickHeight),
+                end = Offset(x, baselineY + halfTickHeight),
                 strokeWidth = if (isCardinal) 2.dp.toPx() else 1.dp.toPx()
             )
 

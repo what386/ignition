@@ -1,10 +1,6 @@
 package com.openlauncher.app.viewmodel
 
 import android.app.Application
-import android.content.Context
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
-import android.os.Build
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.openlauncher.app.data.AppSettings
@@ -218,12 +214,6 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun startLocationUpdates() = locationMgr.start()
     fun stopLocationUpdates()  = locationMgr.stop()
 
-    // ── Connectivity ──────────────────────────────────────────────────────────
-    private val _isWifi = MutableStateFlow(false)
-    private val _isData = MutableStateFlow(false)
-    val isWifi: StateFlow<Boolean> = _isWifi
-    val isData: StateFlow<Boolean> = _isData
-
     fun refreshMedia() {
         MediaListenerService.requestRefresh()
     }
@@ -242,25 +232,6 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun stopHardwareRadioApp() = radioController.stopHardwareRadioApp()
     fun launchHardwareRadioApp() = radioController.launchHardwareRadioApp()
 
-    fun refreshConnectivity() {
-        val cm = getApplication<Application>().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val caps = cm.getNetworkCapabilities(cm.activeNetwork)
-            _isWifi.value = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-            _isData.value = caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true
-        } else {
-            // activeNetwork requires API 23 — legacy path for Android 5.x head units
-            @Suppress("DEPRECATION")
-            val info = cm.activeNetworkInfo
-            @Suppress("DEPRECATION")
-            val connected = info?.isConnected == true
-            @Suppress("DEPRECATION")
-            val type = info?.type
-            _isWifi.value = connected && type == ConnectivityManager.TYPE_WIFI
-            _isData.value = connected && type == ConnectivityManager.TYPE_MOBILE
-        }
-    }
-
     override fun onCleared() {
         super.onCleared()
         locationMgr.stop()
@@ -269,7 +240,6 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     init {
         loadInstalledApps()
-        refreshConnectivity()
         // Fetch weather on first location fix, then every 30 minutes.
         // The minute ticker covers the parked case where no location updates arrive.
         viewModelScope.launch {
