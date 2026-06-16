@@ -14,3 +14,6 @@
 - [ ] make failures visible instead of silent
       @created 2026-06-16 15:05
 
+- [ ] add tests for pure logic
+      @created 2026-06-16 15:05
+
