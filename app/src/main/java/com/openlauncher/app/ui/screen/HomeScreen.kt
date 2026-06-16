@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.openlauncher.app.data.AppSettings
@@ -45,20 +44,11 @@ fun HomeScreen(
         settings.wallpaperUri.isNotEmpty() -> Color(0x66000000)
         else -> Color.Black.copy(alpha = 0.18f)
     }
-    val compassBarScrim = if (isDayMode) Color(0x44666666) else Color(0x55333333)
-    val compassBarBrush = Brush.horizontalGradient(
-        0.00f to Color.Transparent,
-        0.18f to compassBarScrim,
-        0.82f to compassBarScrim,
-        1.00f to Color.Transparent
-    )
-
     Column(modifier = modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp)
-                .background(compassBarBrush)
         ) {
             CompassStrip(
                 bearing = (bearing + settings.compassOffset + 360f) % 360f,
