@@ -8,3 +8,6 @@
 - [ ] disable fake telemetry
       @created 2026-06-16 15:04
 
+- [ ] centralize widget metadata + active widget logic
+      @created 2026-06-16 15:05
+
