@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
             val apps        by vm.apps.collectAsStateWithLifecycle()
             val appsLoading by vm.appsLoading.collectAsStateWithLifecycle()
             val nowPlaying  by vm.nowPlaying.collectAsStateWithLifecycle()
+            val location    by vm.location.collectAsStateWithLifecycle()
             val bearing     by vm.compassBearing.collectAsStateWithLifecycle()
             val isDayModeVM by vm.isDayMode.collectAsStateWithLifecycle()
             val hardwareRadio by vm.hardwareRadio.collectAsStateWithLifecycle()
@@ -188,6 +189,7 @@ class MainActivity : ComponentActivity() {
                                     NavDestination.HOME -> HomeScreen(
                                         settings            = settings,
                                         nowPlaying          = nowPlaying,
+                                        location            = location,
                                         bearing             = bearing,
                                         isDayMode           = isDayMode,
                                         onPlayPause         = vm::playPause,

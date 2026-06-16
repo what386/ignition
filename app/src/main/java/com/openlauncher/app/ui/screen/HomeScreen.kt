@@ -12,12 +12,14 @@ import com.openlauncher.app.data.AppSettings
 import com.openlauncher.app.model.NowPlayingState
 import com.openlauncher.app.ui.widget.CompassStrip
 import com.openlauncher.app.ui.widget.NowPlayingWidget
+import com.openlauncher.app.util.LocationData
 import com.openlauncher.app.viewmodel.HardwareRadioState
 
 @Composable
 fun HomeScreen(
     settings: AppSettings,
     nowPlaying: NowPlayingState?,
+    location: LocationData?,
     bearing: Float,
     isDayMode: Boolean = false,
     onPlayPause: () -> Unit,
@@ -60,6 +62,7 @@ fun HomeScreen(
         ) {
             CompassStrip(
                 bearing = (bearing + settings.compassOffset + 360f) % 360f,
+                location = location,
                 accent = accent,
                 isDayMode = isDayMode,
                 modifier = Modifier

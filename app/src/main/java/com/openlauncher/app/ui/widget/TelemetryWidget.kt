@@ -43,6 +43,7 @@ fun TelemetryWidget(
         ) {
             CompassStrip(
                 bearing   = bearing,
+                location  = location,
                 accent    = accent,
                 isDayMode = isDayMode,
                 modifier  = Modifier
@@ -114,6 +115,7 @@ fun TelemetryWidget(
 @Composable
 fun CompassStrip(
     bearing: Float,
+    location: LocationData? = null,
     accent: Color,
     isDayMode: Boolean,
     modifier: Modifier = Modifier
@@ -122,12 +124,14 @@ fun CompassStrip(
     val tickColor    = if (isDayMode) Color(0xFF777777) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.62f)
     val majorColor   = if (isDayMode) Color(0xFF111111) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.86f)
     val centerColor  = if (isDayMode) Color(0xFF111111) else accent
+    val coordColor   = if (isDayMode) Color(0xFF555555) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.52f)
     val normalized   = bearing.normalizeDegrees()
 
-    Canvas(modifier = modifier) {
+    Box(modifier = modifier) {
+    Canvas(modifier = Modifier.fillMaxSize()) {
         val centerX = size.width / 2f
-        val baselineY = size.height * 0.68f
-        val labelY = size.height * 0.24f
+        val baselineY = size.height * 0.58f
+        val labelY = size.height * 0.18f
         val visibleDegrees = 120f
         val pxPerDegree = size.width / visibleDegrees
         val edgeFadeWidth = size.width * 0.18f
@@ -189,16 +193,40 @@ fun CompassStrip(
 
         drawLine(
             color = centerColor,
-            start = Offset(centerX, baselineY - 28.dp.toPx()),
-            end = Offset(centerX, baselineY + 7.dp.toPx()),
+            start = Offset(centerX, baselineY - 24.dp.toPx()),
+            end = Offset(centerX, baselineY + 6.dp.toPx()),
             strokeWidth = 2.dp.toPx()
         )
         drawCircle(
             color = centerColor,
             radius = 3.dp.toPx(),
-            center = Offset(centerX, baselineY - 31.dp.toPx()),
+            center = Offset(centerX, baselineY - 27.dp.toPx()),
             style = Stroke(width = 1.5.dp.toPx())
         )
+    }
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 2.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Bottom
+        ) {
+            Text(
+                text = if (location != null) "LAT ${formatLat(location.latitude)}" else "LAT --",
+                color = coordColor,
+                fontSize = 7.sp,
+                letterSpacing = 0.8.sp
+            )
+            Text(
+                text = if (location != null) "LON ${formatLon(location.longitude)}" else "LON --",
+                color = coordColor,
+                fontSize = 7.sp,
+                letterSpacing = 0.8.sp,
+                textAlign = TextAlign.End
+            )
+        }
     }
 }
 
