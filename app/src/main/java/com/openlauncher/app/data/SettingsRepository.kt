@@ -16,6 +16,12 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 class SettingsRepository(private val context: Context) {
 
     private val gson = Gson()
+    private val legacyDefaultShortcuts = mapOf(
+        "Radio" to DefaultShortcutIcon.RADIO,
+        "Camera" to DefaultShortcutIcon.CAMERA,
+        "Music" to DefaultShortcutIcon.MUSIC,
+        "Phone" to DefaultShortcutIcon.PHONE
+    )
 
     private object Keys {
         val VEHICLE_NAME       = stringPreferencesKey("vehicle_name")
@@ -63,6 +69,7 @@ class SettingsRepository(private val context: Context) {
                     )
                 }.getOrNull() ?: defaults.shortcuts
             } else defaults.shortcuts
+            val visibleShortcuts = shortcuts.filterNot(::isLegacyDefaultShortcut)
 
             return AppSettings(
                 vehicleName    = prefs[Keys.VEHICLE_NAME]     ?: defaults.vehicleName,
@@ -76,7 +83,7 @@ class SettingsRepository(private val context: Context) {
                 clockStyle     = prefs[Keys.CLOCK_STYLE]?.let { runCatching { ClockStyle.valueOf(it) }.getOrNull() } ?: defaults.clockStyle,
                 unitSystem     = prefs[Keys.UNIT_SYSTEM]?.let { runCatching { UnitSystem.valueOf(it) }.getOrNull() } ?: defaults.unitSystem,
                 appFont        = prefs[Keys.APP_FONT]?.let { runCatching { AppFont.valueOf(it) }.getOrNull() } ?: defaults.appFont,
-                shortcuts      = shortcuts,
+                shortcuts      = visibleShortcuts,
                 carPlayPackage      = prefs[Keys.CAR_PLAY_PACKAGE]      ?: defaults.carPlayPackage,
                 androidAutoPackage  = prefs[Keys.ANDROID_AUTO_PACKAGE]  ?: defaults.androidAutoPackage,
                 useGradient      = prefs[Keys.USE_GRADIENT]        ?: defaults.useGradient,
@@ -94,6 +101,14 @@ class SettingsRepository(private val context: Context) {
                 gradientDirection = prefs[Keys.GRADIENT_DIRECTION]?.let { runCatching { GradientDirection.valueOf(it) }.getOrNull() } ?: defaults.gradientDirection,
                 useCustomBackgroundColor = prefs[Keys.USE_CUSTOM_BG_COLOR] ?: defaults.useCustomBackgroundColor
             )
+    }
+
+    private fun isLegacyDefaultShortcut(shortcut: ShortcutConfig): Boolean {
+        val expectedIcon = legacyDefaultShortcuts[shortcut.label] ?: return false
+        return shortcut.packageName.isEmpty() &&
+            shortcut.isDefault &&
+            shortcut.defaultIcon == expectedIcon &&
+            shortcut.customIconOverride == null
     }
 
     suspend fun saveSettings(s: AppSettings) {

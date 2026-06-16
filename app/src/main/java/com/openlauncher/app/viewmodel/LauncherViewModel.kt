@@ -77,7 +77,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             if (slot !in shortcuts.indices) this
             else {
                 val updated = shortcuts.toMutableList().also { list -> list.removeAt(slot) }
-                copy(shortcuts = updated.ifEmpty { listOf(ShortcutConfig()) })
+                copy(shortcuts = updated)
             }
         }
     }

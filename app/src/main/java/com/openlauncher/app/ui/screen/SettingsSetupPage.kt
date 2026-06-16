@@ -349,17 +349,15 @@ SettingsSection("Sidebar") {
             },
             icon     = Icons.Default.Apps
         ) {
-            if (settings.shortcuts.size > 1) {
-                IconButton(
-                    onClick  = {
-                        onUpdate {
-                            copy(shortcuts = shortcuts.toMutableList().also { it.removeAt(index) })
-                        }
-                    },
-                    modifier = Modifier.size(32.dp)
-                ) {
-                    Icon(Icons.Default.Close, null, tint = Color(0xFF993333), modifier = Modifier.size(14.dp))
-                }
+            IconButton(
+                onClick  = {
+                    onUpdate {
+                        copy(shortcuts = shortcuts.toMutableList().also { it.removeAt(index) })
+                    }
+                },
+                modifier = Modifier.size(32.dp)
+            ) {
+                Icon(Icons.Default.Close, null, tint = Color(0xFF993333), modifier = Modifier.size(14.dp))
             }
         }
     }
