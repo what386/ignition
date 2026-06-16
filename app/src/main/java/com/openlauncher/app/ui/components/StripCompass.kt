@@ -3,11 +3,11 @@ package com.openlauncher.app.ui.components
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +30,7 @@ import kotlin.math.roundToInt
 fun StripCompass(
     bearing: Float,
     location: LocationData? = null,
+    metric: Boolean = true,
     accent: Color,
     isDayMode: Boolean,
     modifier: Modifier = Modifier
@@ -128,33 +129,37 @@ fun StripCompass(
             modifier = Modifier.align(Alignment.Center).offset(y = 17.dp)
         )
 
-        Row(
+        Column(
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
+                .align(Alignment.BottomStart)
+                .widthIn(max = 220.dp)
                 .padding(horizontal = 10.dp, vertical = 2.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Bottom
+            verticalArrangement = Arrangement.spacedBy(1.dp),
+            horizontalAlignment = Alignment.Start
         ) {
-            Text(
-                text = if (location != null) "LAT ${formatLat(location.latitude)}" else "LAT --",
-                color = coordColor,
-                fontSize = 7.sp,
-                letterSpacing = 0.8.sp
-            )
-            Text(
-                text = if (location != null) "LON ${formatLon(location.longitude)}" else "LON --",
-                color = coordColor,
-                fontSize = 7.sp,
-                letterSpacing = 0.8.sp,
-                textAlign = TextAlign.End
-            )
+            CoordinateText("LAT", location?.let { formatLat(it.latitude) } ?: "--", coordColor)
+            CoordinateText("LON", location?.let { formatLon(it.longitude) } ?: "--", coordColor)
+            CoordinateText("ALT", location?.let { formatAltitude(it.altitude, metric) } ?: "--", coordColor)
         }
     }
 }
 
+@Composable
+private fun CoordinateText(label: String, value: String, color: Color) {
+    Text(
+        text = "$label $value",
+        color = color,
+        fontSize = 7.sp,
+        letterSpacing = 0.8.sp,
+        maxLines = 1,
+        textAlign = TextAlign.Start
+    )
+}
+
 private fun formatLat(lat: Double) = "%.4f° %s".format(abs(lat), if (lat >= 0) "N" else "S")
 private fun formatLon(lon: Double) = "%.4f° %s".format(abs(lon), if (lon >= 0) "E" else "W")
+private fun formatAltitude(altitude: Double, metric: Boolean): String =
+    if (metric) "%.0f M".format(altitude) else "%.0f FT".format(altitude * METERS_TO_FEET)
 
 private fun compassMarkLabel(degrees: Int): String = when (degrees) {
     0 -> "N"
@@ -179,3 +184,4 @@ private fun edgeAlpha(x: Float, width: Float, fadeWidth: Float): Float {
 
 private fun Float.normalizeDegrees(): Float = ((this % 360f) + 360f) % 360f
 private fun Int.floorMod(mod: Int): Int = ((this % mod) + mod) % mod
+private const val METERS_TO_FEET = 3.28084

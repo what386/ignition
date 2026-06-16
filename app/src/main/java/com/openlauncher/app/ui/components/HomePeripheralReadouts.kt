@@ -10,6 +10,7 @@ import android.os.StatFs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,78 +61,74 @@ fun HomePeripheralReadouts(
         }
     }
 
-    Row(
+    Column(
         modifier = modifier,
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Bottom
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Column(
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
             ReadoutText(
                 label = "WEATHER",
                 value = weather?.let { "${it.temperatureDisplay(metric)}  ${it.conditionLabel.uppercase()}" } ?: "--",
                 textColor = textColor,
-                dimColor = dimColor
+                dimColor = dimColor,
+                horizontalAlignment = Alignment.End,
+                textAlign = TextAlign.End
             )
             ReadoutText(
-                label = "ALTITUDE",
-                value = formatAltitude(location, metric),
-                textColor = textColor,
-                dimColor = dimColor
-            )
-            ReadoutText(
-                label = "ACCURACY",
+                label = "GPS ACC",
                 value = formatAccuracy(location, metric),
                 textColor = textColor,
-                dimColor = dimColor
-            )
-        }
-
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(7.dp)
-        ) {
-            ReadoutText(
-                label = "CPU",
-                value = systemTelemetry.cpuPercent?.let { "%.0f%%".format(it) } ?: "--",
-                textColor = textColor,
                 dimColor = dimColor,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                textAlign = TextAlign.Center
-            )
-            ReadoutText(
-                label = "TEMP",
-                value = formatTemperature(systemTelemetry.cpuTempCelsius, metric),
-                textColor = textColor,
-                dimColor = dimColor,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                textAlign = TextAlign.Center
-            )
-            ReadoutText(
-                label = "RAM",
-                value = systemTelemetry.ramUsedGb?.let { used ->
-                    systemTelemetry.ramTotalGb?.let { total -> "%.1f/%.1fG".format(used, total) } ?: "%.1fG".format(used)
-                } ?: "--",
-                textColor = textColor,
-                dimColor = dimColor,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                textAlign = TextAlign.Center
-            )
-            ReadoutText(
-                label = "STORAGE",
-                value = systemTelemetry.storageUsedPercent?.let { "%.0f%%".format(it) } ?: "--",
-                textColor = textColor,
-                dimColor = dimColor,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                textAlign = TextAlign.Center
+                horizontalAlignment = Alignment.End,
+                textAlign = TextAlign.End
             )
         }
 
         Column(
             horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(3.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(date, color = dimColor, fontSize = 8.sp, letterSpacing = 2.sp, textAlign = TextAlign.End)
-            Text(time, color = textColor, fontSize = 16.sp, letterSpacing = 1.sp, textAlign = TextAlign.End)
+            StatusPair(
+                label = "CPU",
+                value = systemTelemetry.cpuPercent?.let { "%.0f%%".format(it) } ?: "--",
+                textColor = textColor,
+                dimColor = dimColor
+            )
+            StatusPair(
+                label = "TEMP",
+                value = formatTemperature(systemTelemetry.cpuTempCelsius, metric),
+                textColor = textColor,
+                dimColor = dimColor
+            )
+            StatusPair(
+                label = "RAM",
+                value = systemTelemetry.ramUsedGb?.let { used ->
+                    systemTelemetry.ramTotalGb?.let { total -> "%.1f/%.1fG".format(used, total) } ?: "%.1fG".format(used)
+                } ?: "--",
+                textColor = textColor,
+                dimColor = dimColor
+            )
+            StatusPair(
+                label = "STORAGE",
+                value = systemTelemetry.storageUsedPercent?.let { "%.0f%%".format(it) } ?: "--",
+                textColor = textColor,
+                dimColor = dimColor
+            )
+        }
+
+        Column(
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(date, color = dimColor, fontSize = 7.sp, letterSpacing = 1.6.sp, textAlign = TextAlign.End)
+            Text(time, color = textColor, fontSize = 18.sp, letterSpacing = 1.sp, textAlign = TextAlign.End)
         }
     }
 }
@@ -151,6 +148,23 @@ private fun ReadoutText(
     ) {
         Text(label, color = dimColor, fontSize = 7.sp, letterSpacing = 1.6.sp, textAlign = textAlign)
         Text(value, color = textColor, fontSize = 13.sp, letterSpacing = 0.8.sp, textAlign = textAlign)
+    }
+}
+
+@Composable
+private fun StatusPair(
+    label: String,
+    value: String,
+    textColor: Color,
+    dimColor: Color
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Bottom
+    ) {
+        Text(label, color = dimColor, fontSize = 7.sp, letterSpacing = 1.4.sp)
+        Text(value, color = textColor, fontSize = 12.sp, letterSpacing = 0.7.sp, textAlign = TextAlign.End)
     }
 }
 
@@ -270,11 +284,6 @@ private fun readCpuTempCelsius(context: Context): Float? {
     } catch (_: Exception) {
         null
     }
-}
-
-private fun formatAltitude(location: LocationData?, metric: Boolean): String {
-    val altitude = location?.altitude ?: return "--"
-    return if (metric) "%.0f M".format(altitude) else "%.0f FT".format(altitude * METERS_TO_FEET)
 }
 
 private fun formatAccuracy(location: LocationData?, metric: Boolean): String {

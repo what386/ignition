@@ -51,6 +51,7 @@ fun HomeScreen(
             StripCompass(
                 bearing = (bearing + settings.compassOffset + 360f) % 360f,
                 location = location,
+                metric = settings.unitSystem == UnitSystem.METRIC,
                 accent = accent,
                 isDayMode = isDayMode,
                 modifier = Modifier
@@ -68,32 +69,38 @@ fun HomeScreen(
                 .background(panelBg),
             contentAlignment = Alignment.Center
         ) {
-            HomePeripheralReadouts(
-                weather = weather,
-                location = location,
-                metric = settings.unitSystem == UnitSystem.METRIC,
-                textColor = hudText,
-                dimColor = hudDim,
+            Row(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 42.dp, vertical = 108.dp)
-            )
+                    .fillMaxSize()
+                    .padding(horizontal = 42.dp, vertical = 36.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                HomeMediaControls(
+                    nowPlaying = nowPlaying,
+                    accent = accent,
+                    textColor = hudText,
+                    dimColor = hudDim,
+                    onPlayPause = onPlayPause,
+                    onNext = onNext,
+                    onPrev = onPrev,
+                    onTapNowPlaying = onTapNowPlaying,
+                    modifier = Modifier
+                        .weight(1f)
+                        .widthIn(max = 760.dp)
+                )
 
-            HomeMediaControls(
-                nowPlaying = nowPlaying,
-                accent = accent,
-                textColor = hudText,
-                dimColor = hudDim,
-                onPlayPause = onPlayPause,
-                onNext = onNext,
-                onPrev = onPrev,
-                onTapNowPlaying = onTapNowPlaying,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .fillMaxWidth(0.64f)
-                    .widthIn(max = 640.dp)
-            )
+                Spacer(Modifier.width(32.dp))
+
+                HomePeripheralReadouts(
+                    weather = weather,
+                    location = location,
+                    metric = settings.unitSystem == UnitSystem.METRIC,
+                    textColor = hudText,
+                    dimColor = hudDim,
+                    modifier = Modifier.widthIn(min = 190.dp, max = 250.dp)
+                )
+            }
         }
     }
 }

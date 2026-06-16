@@ -54,7 +54,7 @@ fun HomeMediaControls(
 
     Row(
         modifier = modifier
-            .height(128.dp)
+            .height(184.dp)
             .clickable(enabled = hasMedia, onClick = onTapNowPlaying)
             .padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.Center,
@@ -63,10 +63,10 @@ fun HomeMediaControls(
         AlbumArtTile(
             nowPlaying = nowPlaying,
             dimColor = dimColor,
-            modifier = Modifier.size(112.dp)
+            modifier = Modifier.size(164.dp)
         )
 
-        Spacer(Modifier.width(18.dp))
+        Spacer(Modifier.width(24.dp))
 
         Column(
             modifier = Modifier
@@ -78,7 +78,7 @@ fun HomeMediaControls(
             Text(
                 text = nowPlaying?.title?.takeIf { it.isNotBlank() } ?: "NO MEDIA",
                 color = textColor,
-                fontSize = 20.sp,
+                fontSize = 26.sp,
                 letterSpacing = 1.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -87,31 +87,31 @@ fun HomeMediaControls(
             Text(
                 text = nowPlaying?.artist?.takeIf { it.isNotBlank() } ?: "CONNECT A PLAYER",
                 color = dimColor,
-                fontSize = 11.sp,
+                fontSize = 13.sp,
                 letterSpacing = 1.4.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(18.dp))
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                horizontalArrangement = Arrangement.spacedBy(22.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onPrev, enabled = hasMedia, modifier = Modifier.size(34.dp)) {
+                IconButton(onClick = onPrev, enabled = hasMedia, modifier = Modifier.size(48.dp)) {
                     Icon(Icons.Default.SkipPrevious, "Previous", tint = if (hasMedia) textColor else dimColor.copy(alpha = 0.35f))
                 }
-                IconButton(onClick = onPlayPause, enabled = hasMedia, modifier = Modifier.size(46.dp)) {
+                IconButton(onClick = onPlayPause, enabled = hasMedia, modifier = Modifier.size(64.dp)) {
                     Icon(
                         imageVector = if (nowPlaying?.isPlaying == true) Icons.Default.Pause else Icons.Default.PlayArrow,
                         contentDescription = if (nowPlaying?.isPlaying == true) "Pause" else "Play",
                         tint = if (hasMedia) accent else dimColor.copy(alpha = 0.35f),
-                        modifier = Modifier.size(30.dp)
+                        modifier = Modifier.size(42.dp)
                     )
                 }
-                IconButton(onClick = onNext, enabled = hasMedia, modifier = Modifier.size(34.dp)) {
+                IconButton(onClick = onNext, enabled = hasMedia, modifier = Modifier.size(48.dp)) {
                     Icon(Icons.Default.SkipNext, "Next", tint = if (hasMedia) textColor else dimColor.copy(alpha = 0.35f))
                 }
             }
@@ -148,7 +148,7 @@ private fun AlbumArtTile(
                 imageVector = Icons.Default.MusicNote,
                 contentDescription = null,
                 tint = dimColor,
-                modifier = Modifier.size(34.dp)
+                modifier = Modifier.size(48.dp)
             )
         }
     }
