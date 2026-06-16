@@ -1,0 +1,10 @@
+# TODO — openlauncher
+
+@created: 2026-06-16
+@modified: 2026-06-16
+
+## Tasks
+
+- [ ] disable fake telemetry
+      @created 2026-06-16 15:04
+
