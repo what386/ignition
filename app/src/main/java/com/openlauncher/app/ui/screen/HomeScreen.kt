@@ -94,7 +94,6 @@ fun HomeScreen(
 
                 HomePeripheralReadouts(
                     weather = weather,
-                    location = location,
                     metric = settings.unitSystem == UnitSystem.METRIC,
                     textColor = hudText,
                     dimColor = hudDim,

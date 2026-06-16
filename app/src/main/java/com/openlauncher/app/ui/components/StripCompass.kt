@@ -141,6 +141,17 @@ fun StripCompass(
             CoordinateText("LON", location?.let { formatLon(it.longitude) } ?: "--", coordColor)
             CoordinateText("ALT", location?.let { formatAltitude(it.altitude, metric) } ?: "--", coordColor)
         }
+
+        HomeInclinometer(
+            location = location,
+            metric = metric,
+            accent = accent,
+            isDayMode = isDayMode,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .widthIn(max = 180.dp)
+                .padding(horizontal = 10.dp, vertical = 2.dp)
+        )
     }
 }
 

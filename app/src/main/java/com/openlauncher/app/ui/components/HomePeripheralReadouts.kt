@@ -25,7 +25,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlauncher.app.model.WeatherState
-import com.openlauncher.app.util.LocationData
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -37,7 +36,6 @@ import kotlinx.coroutines.withContext
 @Composable
 fun HomePeripheralReadouts(
     weather: WeatherState?,
-    location: LocationData?,
     metric: Boolean,
     textColor: Color,
     dimColor: Color,
@@ -64,11 +62,11 @@ fun HomePeripheralReadouts(
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Column(
             horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             ReadoutText(
@@ -79,19 +77,11 @@ fun HomePeripheralReadouts(
                 horizontalAlignment = Alignment.End,
                 textAlign = TextAlign.End
             )
-            ReadoutText(
-                label = "GPS ACC",
-                value = formatAccuracy(location, metric),
-                textColor = textColor,
-                dimColor = dimColor,
-                horizontalAlignment = Alignment.End,
-                textAlign = TextAlign.End
-            )
         }
 
         Column(
             horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             StatusPair(
@@ -286,15 +276,9 @@ private fun readCpuTempCelsius(context: Context): Float? {
     }
 }
 
-private fun formatAccuracy(location: LocationData?, metric: Boolean): String {
-    val accuracy = location?.accuracy ?: return "--"
-    return if (metric) "±%.0f M".format(accuracy) else "±%.0f FT".format(accuracy * METERS_TO_FEET)
-}
-
 private fun formatTemperature(celsius: Float?, metric: Boolean): String {
     val value = celsius ?: return "--"
     return if (metric) "%.0f°C".format(value) else "%.0f°F".format(value * 9f / 5f + 32f)
 }
 
 private const val BYTES_PER_GB = 1024.0 * 1024.0 * 1024.0
-private const val METERS_TO_FEET = 3.28084
