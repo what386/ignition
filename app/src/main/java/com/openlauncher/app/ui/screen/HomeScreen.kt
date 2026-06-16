@@ -53,11 +53,14 @@ fun HomeScreen(
         settings.wallpaperUri.isNotEmpty() -> Color(0x66000000)
         else -> Color.Black.copy(alpha = 0.18f)
     }
+    val compassTopMargin = 20.dp
+    val compassHeight = 64.dp
+
     Column(modifier = modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(64.dp)
+                .height(compassTopMargin + compassHeight)
         ) {
             CompassStrip(
                 bearing = (bearing + settings.compassOffset + 360f) % 360f,
@@ -65,8 +68,10 @@ fun HomeScreen(
                 accent = accent,
                 isDayMode = isDayMode,
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 4.dp)
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(compassHeight)
+                    .padding(horizontal = 20.dp)
             )
         }
 
