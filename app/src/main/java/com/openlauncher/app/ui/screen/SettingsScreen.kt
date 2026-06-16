@@ -28,6 +28,14 @@ fun SettingsScreen(
     accent: Color,
     onUpdate: (AppSettings.() -> AppSettings) -> Unit,
     onReset: () -> Unit,
+    onAssignCarPlay: () -> Unit,
+    onAssignAndroidAuto: () -> Unit,
+    onAssignPip: () -> Unit,
+    onAssignRadio: () -> Unit,
+    onClearCarPlay: () -> Unit,
+    onClearAndroidAuto: () -> Unit,
+    onClearPip: () -> Unit,
+    onClearRadio: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -84,7 +92,19 @@ fun SettingsScreen(
             )
 
             when (selectedPage) {
-                SettingsPage.SETUP -> SettingsSetupPage(settings, accent, onUpdate)
+                SettingsPage.SETUP -> SettingsSetupPage(
+                    settings = settings,
+                    accent = accent,
+                    onUpdate = onUpdate,
+                    onAssignCarPlay = onAssignCarPlay,
+                    onAssignAndroidAuto = onAssignAndroidAuto,
+                    onAssignPip = onAssignPip,
+                    onAssignRadio = onAssignRadio,
+                    onClearCarPlay = onClearCarPlay,
+                    onClearAndroidAuto = onClearAndroidAuto,
+                    onClearPip = onClearPip,
+                    onClearRadio = onClearRadio
+                )
                 SettingsPage.APPEARANCE -> SettingsAppearancePage(
                     settings = settings,
                     accent = accent,

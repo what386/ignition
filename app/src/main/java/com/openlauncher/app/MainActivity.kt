@@ -203,24 +203,10 @@ class MainActivity : ComponentActivity() {
                                         onPrev              = vm::skipPrev,
                                         onLaunchCarPlay     = { vm.launchApp(settings.carPlayPackage) },
                                         onLaunchAndroidAuto = { vm.launchApp(settings.androidAutoPackage) },
-                                        onAssignCarPlay     = { vm.startCarPlayPicker() },
-                                        onAssignAndroidAuto = { vm.startAndroidAutoPicker() },
-                                        onClearCarPlay      = { vm.clearCarPlayApp() },
-                                        onClearAndroidAuto  = { vm.clearAndroidAutoApp() },
-                                        onAssignPip         = { vm.startPipPicker() },
-                                        onClearPip          = { vm.clearPipApp() },
-                                        onLaunchPip         = { vm.launchApp(settings.pipAppPackage) },
                                         onTapNowPlaying     = {
                                             val pkg = nowPlaying?.controller?.packageName
                                             if (!pkg.isNullOrEmpty()) vm.launchApp(pkg)
                                         },
-                                        onUpdateWidget      = { id, sx, sy -> vm.updateWidgetConfig(id, sx, sy) },
-                                        onMoveWidget        = { id, gx, gy -> vm.moveWidgetConfig(id, gx, gy) },
-                                        onAddWidget         = { id -> vm.addWidget(id) },
-                                        onRemoveWidget      = { id -> vm.removeWidget(id) },
-                                        onSetClockStyle     = { style -> vm.updateSettings { copy(clockStyle = style) } },
-                                        onSetVitalsAsBars   = { asBars -> vm.updateSettings { copy(vitalsAsBars = asBars) } },
-                                        onSetSpeedometerDigitalOnly = { digital -> vm.updateSettings { copy(speedometerDigitalOnly = digital) } },
                                         hardwareRadio         = hardwareRadio,
                                         onLaunchHardwareRadio = { vm.launchHardwareRadioApp() },
                                         onStopHardwareRadio   = { vm.stopHardwareRadioApp() },
@@ -256,7 +242,15 @@ class MainActivity : ComponentActivity() {
                                         settings = settings,
                                         accent   = accent,
                                         onUpdate = { block -> vm.updateSettings(block) },
-                                        onReset  = { vm.resetSettings() }
+                                        onReset  = { vm.resetSettings() },
+                                        onAssignCarPlay = { vm.startCarPlayPicker() },
+                                        onAssignAndroidAuto = { vm.startAndroidAutoPicker() },
+                                        onAssignPip = { vm.startPipPicker() },
+                                        onAssignRadio = { vm.startRadioPicker() },
+                                        onClearCarPlay = { vm.clearCarPlayApp() },
+                                        onClearAndroidAuto = { vm.clearAndroidAutoApp() },
+                                        onClearPip = { vm.clearPipApp() },
+                                        onClearRadio = { vm.clearRadioApp() }
                                     )
                                 }
                             }

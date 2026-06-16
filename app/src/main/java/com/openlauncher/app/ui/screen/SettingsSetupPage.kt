@@ -27,7 +27,15 @@ import com.openlauncher.app.ui.theme.LocalDayMode
 internal fun SettingsSetupPage(
     settings: AppSettings,
     accent: Color,
-    onUpdate: (AppSettings.() -> AppSettings) -> Unit
+    onUpdate: (AppSettings.() -> AppSettings) -> Unit,
+    onAssignCarPlay: () -> Unit,
+    onAssignAndroidAuto: () -> Unit,
+    onAssignPip: () -> Unit,
+    onAssignRadio: () -> Unit,
+    onClearCarPlay: () -> Unit,
+    onClearAndroidAuto: () -> Unit,
+    onClearPip: () -> Unit,
+    onClearRadio: () -> Unit
 ) {
     val context = LocalContext.current
     val isDayMode = LocalDayMode.current
@@ -289,6 +297,45 @@ SettingsSection("Vehicle") {
     }
 }
 
+// ── Media Apps ───────────────────────────────────────────────────────
+SettingsSection("Media Apps") {
+    AssignableAppRow(
+        label = "CarPlay App",
+        packageName = settings.carPlayPackage,
+        icon = Icons.Default.PhoneAndroid,
+        accent = accent,
+        onAssign = onAssignCarPlay,
+        onClear = onClearCarPlay
+    )
+    SettingsDivider()
+    AssignableAppRow(
+        label = "Android Auto App",
+        packageName = settings.androidAutoPackage,
+        icon = Icons.Default.DirectionsCar,
+        accent = accent,
+        onAssign = onAssignAndroidAuto,
+        onClear = onClearAndroidAuto
+    )
+    SettingsDivider()
+    AssignableAppRow(
+        label = "PIP App",
+        packageName = settings.pipAppPackage,
+        icon = Icons.Default.PictureInPicture,
+        accent = accent,
+        onAssign = onAssignPip,
+        onClear = onClearPip
+    )
+    SettingsDivider()
+    AssignableAppRow(
+        label = "Radio App",
+        packageName = settings.radioPackage,
+        icon = Icons.Default.Radio,
+        accent = accent,
+        onAssign = onAssignRadio,
+        onClear = onClearRadio
+    )
+}
+
 // ── Sidebar Shortcuts ─────────────────────────────────────────────────
 SettingsSection("Sidebar") {
     settings.shortcuts.forEachIndexed { index, shortcut ->
@@ -327,4 +374,39 @@ SettingsSection("Sidebar") {
         onClick  = { onUpdate { copy(shortcuts = shortcuts + ShortcutConfig()) } }
     )
 }
+}
+
+@Composable
+private fun AssignableAppRow(
+    label: String,
+    packageName: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    accent: Color,
+    onAssign: () -> Unit,
+    onClear: () -> Unit
+) {
+    SettingsRow(
+        label = label,
+        sublabel = packageName.ifEmpty { "Not assigned" },
+        icon = icon
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            TextButton(
+                onClick = onAssign,
+                contentPadding = PaddingValues(horizontal = 8.dp),
+                modifier = Modifier.height(30.dp)
+            ) {
+                Text(if (packageName.isEmpty()) "SET" else "CHANGE", color = accent, fontSize = 9.sp, letterSpacing = 1.sp)
+            }
+            if (packageName.isNotEmpty()) {
+                TextButton(
+                    onClick = onClear,
+                    contentPadding = PaddingValues(horizontal = 8.dp),
+                    modifier = Modifier.height(30.dp)
+                ) {
+                    Text("CLEAR", color = Color(0xFF993333), fontSize = 9.sp, letterSpacing = 1.sp)
+                }
+            }
+        }
+    }
 }
