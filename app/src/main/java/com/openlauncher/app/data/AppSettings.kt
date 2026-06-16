@@ -87,6 +87,7 @@ data class AppSettings(
     val wallpaperDim: Float = 0.55f,
     val sidebarPosition: SidebarPosition = SidebarPosition.LEFT,
     val bottomBarShortcutsRight: Boolean = false,
+    val hideSidebarHomeButton: Boolean = false,
     val showAltimeter: Boolean = false,
     val showSpeedometer: Boolean = false,
     val dayNightMode: DayNightMode = DayNightMode.DARK,

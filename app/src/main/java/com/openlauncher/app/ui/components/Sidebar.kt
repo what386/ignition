@@ -163,15 +163,17 @@ fun Sidebar(
             isHorizontal = isHorizontal,
             onClick      = { onNavigate(NavDestination.SETTINGS) }
         )
-        NavButton(
-            icon         = Icons.Default.Home,
-            label        = "Home",
-            isActive     = currentDest == NavDestination.HOME,
-            accent       = accent,
-            iconInactive = iconInactive,
-            isHorizontal = isHorizontal,
-            onClick      = { onNavigate(NavDestination.HOME) }
-        )
+        if (!settings.hideSidebarHomeButton) {
+            NavButton(
+                icon         = Icons.Default.Home,
+                label        = "Home",
+                isActive     = currentDest == NavDestination.HOME,
+                accent       = accent,
+                iconInactive = iconInactive,
+                isHorizontal = isHorizontal,
+                onClick      = { onNavigate(NavDestination.HOME) }
+            )
+        }
     }
 
     if (isHorizontal) {
@@ -220,13 +222,17 @@ fun Sidebar(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (!settings.bottomBarShortcutsRight) {
-                    NavButton(Icons.Default.Home,     "Home",     currentDest == NavDestination.HOME,        accent, iconInactive, true) { onNavigate(NavDestination.HOME) }
+                    if (!settings.hideSidebarHomeButton) {
+                        NavButton(Icons.Default.Home, "Home", currentDest == NavDestination.HOME, accent, iconInactive, true) { onNavigate(NavDestination.HOME) }
+                    }
                     NavButton(Icons.Default.Settings, "Settings", currentDest == NavDestination.SETTINGS,    accent, iconInactive, true) { onNavigate(NavDestination.SETTINGS) }
                     NavButton(Icons.Default.Apps,     "Apps",     currentDest == NavDestination.APP_LIBRARY, accent, iconInactive, true) { onNavigate(NavDestination.APP_LIBRARY) }
                 } else {
                     NavButton(Icons.Default.Apps,     "Apps",     currentDest == NavDestination.APP_LIBRARY, accent, iconInactive, true) { onNavigate(NavDestination.APP_LIBRARY) }
                     NavButton(Icons.Default.Settings, "Settings", currentDest == NavDestination.SETTINGS,    accent, iconInactive, true) { onNavigate(NavDestination.SETTINGS) }
-                    NavButton(Icons.Default.Home,     "Home",     currentDest == NavDestination.HOME,        accent, iconInactive, true) { onNavigate(NavDestination.HOME) }
+                    if (!settings.hideSidebarHomeButton) {
+                        NavButton(Icons.Default.Home, "Home", currentDest == NavDestination.HOME, accent, iconInactive, true) { onNavigate(NavDestination.HOME) }
+                    }
                 }
             }
         }

@@ -250,6 +250,20 @@ SettingsSection("Vehicle") {
 
     SettingsDivider()
 
+    SettingsRow(
+        label    = "Show Home Button",
+        sublabel = if (settings.hideSidebarHomeButton) "Hidden — use the head unit's physical Home control" else "Visible in sidebar navigation",
+        icon     = Icons.Default.Home
+    ) {
+        Switch(
+            checked         = !settings.hideSidebarHomeButton,
+            onCheckedChange = { onUpdate { copy(hideSidebarHomeButton = !it) } },
+            colors          = switchColors(accent)
+        )
+    }
+
+    SettingsDivider()
+
     SettingsRow(label = "Unit System", sublabel = if (settings.unitSystem == UnitSystem.METRIC) "Metric (°C, km)" else "Imperial (°F, mi)", icon = Icons.Default.Straighten) {
         Row {
             FilterChip(
