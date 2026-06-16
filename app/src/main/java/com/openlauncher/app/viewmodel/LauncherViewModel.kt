@@ -14,7 +14,6 @@ import com.openlauncher.app.data.GRID_COLS
 import com.openlauncher.app.data.GRID_ROWS
 import com.openlauncher.app.data.SettingsRepository
 import com.openlauncher.app.data.ShortcutConfig
-import com.openlauncher.app.data.SoundPadConfig
 import com.openlauncher.app.data.activeWidgetIds
 import com.openlauncher.app.data.computeWidgetMove
 import com.openlauncher.app.data.defaultShortcuts
@@ -218,7 +217,6 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 "SPEEDOMETER" -> copy(showSpeedometer = true)
                 "VITALS"      -> copy(showVitals = true)
                 "TRIP_TRACKER" -> copy(showTripTracker = true)
-                "SOUNDBOARD"  -> copy(showSoundboard = true)
                 else          -> this
             }
             val idx       = layout.indexOfFirst { it.id == id }
@@ -249,20 +247,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 "SPEEDOMETER" -> copy(showSpeedometer = false)
                 "VITALS"      -> copy(showVitals = false)
                 "TRIP_TRACKER" -> copy(showTripTracker = false)
-                "SOUNDBOARD"  -> copy(showSoundboard = false)
                 else          -> this
             }
-        }
-    }
-
-    fun updateSoundboardPad(index: Int, pad: SoundPadConfig) {
-        updateSettings {
-            // Persisted lists from older versions may be shorter than the 6 pads
-            // the widget displays — pad before assigning to avoid IndexOutOfBounds
-            val padded = soundboardPads.toMutableList()
-            while (padded.size <= index) padded.add(SoundPadConfig("+", synthType = ""))
-            padded[index] = pad
-            copy(soundboardPads = padded)
         }
     }
 

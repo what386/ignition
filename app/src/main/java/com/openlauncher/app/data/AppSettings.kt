@@ -26,21 +26,6 @@ enum class DefaultShortcutIcon {
     GLOBE
 }
 
-data class SoundPadConfig(
-    val label: String,
-    val audioUri: String = "",
-    val synthType: String = "BEEP"
-)
-
-fun defaultSoundboardPads() = listOf(
-    SoundPadConfig("mario_jump",   synthType = "mario_jump"),
-    SoundPadConfig("mario_coin",   synthType = "mario_coin"),
-    SoundPadConfig("boom",         synthType = "boom"),
-    SoundPadConfig("loud_fart",    synthType = "loud_fart"),
-    SoundPadConfig("+",            synthType = ""),
-    SoundPadConfig("+",            synthType = "")
-)
-
 data class ShortcutConfig(
     val packageName: String = "",
     val label: String = "",
@@ -99,8 +84,6 @@ data class AppSettings(
     val showVitals: Boolean = false,
     val showTripTracker: Boolean = false,
     val compassOffset: Float = 0f,
-    val showSoundboard: Boolean = false,
-    val soundboardPads: List<SoundPadConfig> = defaultSoundboardPads(),
     val vitalsAsBars: Boolean = false,
     val speedometerDigitalOnly: Boolean = false,
     val gradientDirection: GradientDirection = GradientDirection.DIAGONAL,
@@ -130,7 +113,6 @@ fun AppSettings.activeWidgetIds(): Set<String> = buildSet {
     if (showSpeedometer) add("SPEEDOMETER")
     if (showVitals) add("VITALS")
     if (showTripTracker) add("TRIP_TRACKER")
-    if (showSoundboard) add("SOUNDBOARD")
 }
 
 /**
