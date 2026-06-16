@@ -126,6 +126,7 @@ fun CompassStrip(
     val centerColor  = if (isDayMode) Color(0xFF111111) else accent
     val coordColor   = if (isDayMode) Color(0xFF555555) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.52f)
     val normalized   = bearing.normalizeDegrees()
+    val headingText = normalized.roundToInt().floorMod(360).toString().padStart(3, '0') + "°"
 
     Box(modifier = modifier) {
     Canvas(modifier = Modifier.fillMaxSize()) {
@@ -204,6 +205,14 @@ fun CompassStrip(
             style = Stroke(width = 1.5.dp.toPx())
         )
     }
+
+        Text(
+            text = headingText,
+            color = centerColor,
+            fontSize = 9.sp,
+            letterSpacing = 1.4.sp,
+            modifier = Modifier.align(Alignment.Center).offset(y = 17.dp)
+        )
 
         Row(
             modifier = Modifier

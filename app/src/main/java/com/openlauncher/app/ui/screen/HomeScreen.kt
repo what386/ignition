@@ -17,7 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -31,7 +30,6 @@ import com.openlauncher.app.util.LocationData
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.math.roundToInt
 
 @Composable
 fun HomeScreen(
@@ -79,17 +77,6 @@ fun HomeScreen(
                 .background(panelBg),
             contentAlignment = Alignment.Center
         ) {
-            HeadingHud(
-                bearing = (bearing + settings.compassOffset + 360f) % 360f,
-                location = location,
-                textColor = hudText,
-                dimColor = hudDim,
-                accent = accent,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(bottom = 34.dp)
-            )
-
             PeripheralReadouts(
                 weather = weather,
                 metric = settings.unitSystem == UnitSystem.METRIC,
@@ -117,43 +104,6 @@ fun HomeScreen(
                     .padding(bottom = 28.dp)
             )
         }
-    }
-}
-
-@Composable
-private fun HeadingHud(
-    bearing: Float,
-    location: LocationData?,
-    textColor: Color,
-    dimColor: Color,
-    accent: Color,
-    modifier: Modifier = Modifier
-) {
-    val normalized = bearing.normalizeDegrees().roundToInt().floorMod(360)
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        Text(
-            text = headingLabel(normalized),
-            color = textColor,
-            fontSize = 56.sp,
-            fontWeight = FontWeight.Light,
-            letterSpacing = 6.sp
-        )
-        Text(
-            text = normalized.toString().padStart(3, '0') + "°",
-            color = accent,
-            fontSize = 19.sp,
-            letterSpacing = 4.sp
-        )
-        Text(
-            text = if (location != null) "GPS ±${location.accuracy.roundToInt()}M" else "GPS SEARCH",
-            color = dimColor,
-            fontSize = 9.sp,
-            letterSpacing = 2.sp
-        )
     }
 }
 
@@ -255,17 +205,3 @@ private fun MediaHudStrip(
         }
     }
 }
-
-private fun headingLabel(degrees: Int): String = when (degrees) {
-    in 338..359, in 0..22 -> "N"
-    in 23..67 -> "NE"
-    in 68..112 -> "E"
-    in 113..157 -> "SE"
-    in 158..202 -> "S"
-    in 203..247 -> "SW"
-    in 248..292 -> "W"
-    else -> "NW"
-}
-
-private fun Float.normalizeDegrees(): Float = ((this % 360f) + 360f) % 360f
-private fun Int.floorMod(mod: Int): Int = ((this % mod) + mod) % mod
