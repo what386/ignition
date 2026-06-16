@@ -1,11 +1,19 @@
 package com.openlauncher.app.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
@@ -18,11 +26,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.openlauncher.app.model.NowPlayingState
 
 @Composable
@@ -37,55 +50,106 @@ fun HomeMediaControls(
     onTapNowPlaying: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier.clickable(enabled = nowPlaying != null, onClick = onTapNowPlaying),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(5.dp)
+    val hasMedia = nowPlaying != null
+
+    Row(
+        modifier = modifier
+            .height(128.dp)
+            .clickable(enabled = hasMedia, onClick = onTapNowPlaying)
+            .padding(horizontal = 4.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = Icons.Default.MusicNote,
-            contentDescription = null,
-            tint = dimColor,
-            modifier = Modifier.size(16.dp)
+        AlbumArtTile(
+            nowPlaying = nowPlaying,
+            dimColor = dimColor,
+            modifier = Modifier.size(112.dp)
         )
-        Text(
-            text = nowPlaying?.title?.takeIf { it.isNotBlank() } ?: "NO MEDIA",
-            color = textColor,
-            fontSize = 13.sp,
-            letterSpacing = 1.sp,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth()
-        )
-        Text(
-            text = nowPlaying?.artist?.takeIf { it.isNotBlank() } ?: "CONNECT A PLAYER",
-            color = dimColor,
-            fontSize = 9.sp,
-            letterSpacing = 1.4.sp,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth()
-        )
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(18.dp),
-            verticalAlignment = Alignment.CenterVertically
+
+        Spacer(Modifier.width(18.dp))
+
+        Column(
+            modifier = Modifier
+                .fillMaxHeight()
+                .weight(1f),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.Start
         ) {
-            IconButton(onClick = onPrev, enabled = nowPlaying != null, modifier = Modifier.size(34.dp)) {
-                Icon(Icons.Default.SkipPrevious, "Previous", tint = if (nowPlaying != null) textColor else dimColor.copy(alpha = 0.35f))
+            Text(
+                text = nowPlaying?.title?.takeIf { it.isNotBlank() } ?: "NO MEDIA",
+                color = textColor,
+                fontSize = 20.sp,
+                letterSpacing = 1.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Text(
+                text = nowPlaying?.artist?.takeIf { it.isNotBlank() } ?: "CONNECT A PLAYER",
+                color = dimColor,
+                fontSize = 11.sp,
+                letterSpacing = 1.4.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onPrev, enabled = hasMedia, modifier = Modifier.size(34.dp)) {
+                    Icon(Icons.Default.SkipPrevious, "Previous", tint = if (hasMedia) textColor else dimColor.copy(alpha = 0.35f))
+                }
+                IconButton(onClick = onPlayPause, enabled = hasMedia, modifier = Modifier.size(46.dp)) {
+                    Icon(
+                        imageVector = if (nowPlaying?.isPlaying == true) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = if (nowPlaying?.isPlaying == true) "Pause" else "Play",
+                        tint = if (hasMedia) accent else dimColor.copy(alpha = 0.35f),
+                        modifier = Modifier.size(30.dp)
+                    )
+                }
+                IconButton(onClick = onNext, enabled = hasMedia, modifier = Modifier.size(34.dp)) {
+                    Icon(Icons.Default.SkipNext, "Next", tint = if (hasMedia) textColor else dimColor.copy(alpha = 0.35f))
+                }
             }
-            IconButton(onClick = onPlayPause, enabled = nowPlaying != null, modifier = Modifier.size(42.dp)) {
-                Icon(
-                    imageVector = if (nowPlaying?.isPlaying == true) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    contentDescription = if (nowPlaying?.isPlaying == true) "Pause" else "Play",
-                    tint = if (nowPlaying != null) accent else dimColor.copy(alpha = 0.35f),
-                    modifier = Modifier.size(28.dp)
-                )
-            }
-            IconButton(onClick = onNext, enabled = nowPlaying != null, modifier = Modifier.size(34.dp)) {
-                Icon(Icons.Default.SkipNext, "Next", tint = if (nowPlaying != null) textColor else dimColor.copy(alpha = 0.35f))
-            }
+        }
+    }
+}
+
+@Composable
+private fun AlbumArtTile(
+    nowPlaying: NowPlayingState?,
+    dimColor: Color,
+    modifier: Modifier = Modifier
+) {
+    val albumArt = nowPlaying?.albumArt
+    val artModel = nowPlaying?.artUri ?: albumArt
+
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(dimColor.copy(alpha = 0.10f)),
+        contentAlignment = Alignment.Center
+    ) {
+        if (artModel != null) {
+            AsyncImage(
+                model = artModel,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                filterQuality = FilterQuality.High,
+                error = albumArt?.let { BitmapPainter(it.asImageBitmap()) },
+                modifier = Modifier.matchParentSize()
+            )
+        } else {
+            Icon(
+                imageVector = Icons.Default.MusicNote,
+                contentDescription = null,
+                tint = dimColor,
+                modifier = Modifier.size(34.dp)
+            )
         }
     }
 }

@@ -70,6 +70,7 @@ fun HomeScreen(
         ) {
             HomePeripheralReadouts(
                 weather = weather,
+                location = location,
                 metric = settings.unitSystem == UnitSystem.METRIC,
                 textColor = hudText,
                 dimColor = hudDim,
@@ -89,10 +90,9 @@ fun HomeScreen(
                 onPrev = onPrev,
                 onTapNowPlaying = onTapNowPlaying,
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth(0.58f)
-                    .widthIn(max = 520.dp)
-                    .padding(bottom = 28.dp)
+                    .align(Alignment.Center)
+                    .fillMaxWidth(0.64f)
+                    .widthIn(max = 640.dp)
             )
         }
     }
