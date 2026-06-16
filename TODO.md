@@ -17,3 +17,6 @@
 - [ ] add tests for pure logic
       @created 2026-06-16 15:05
 
+- [ ] rename to ignition
+      @created 2026-06-16 16:21
+
