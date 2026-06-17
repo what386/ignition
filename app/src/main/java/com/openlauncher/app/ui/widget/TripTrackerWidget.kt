@@ -253,7 +253,7 @@ fun TripTrackerWidget(
                     Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text(
                             text = "[RUNNING]",
-                            color = if (isRunning) activeAccent else dimDisplayColor,
+                            color = if (isRunning) Color(0xFF30D158) else dimDisplayColor,
                             fontSize = 5.5.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace
