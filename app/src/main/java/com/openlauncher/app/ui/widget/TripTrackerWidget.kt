@@ -34,11 +34,11 @@ fun TripTrackerWidget(
     // Master design system colors aligned with Vitals, Compass, Clock, and Altimeter
     val displayColor = if (isDayMode) Color(0xFF111111) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground
     val dimDisplayColor = if (isDayMode) Color(0xFF111111).copy(alpha = 0.08f) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground.copy(alpha = 0.08f)
-    
+
     val lcdBg = Color.Transparent
-    
+
     val labelColor = if (isDayMode) Color(0xFF888888) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground.copy(alpha = 0.30f)
-    
+
     // Safety accents mapped elegantly to the dynamic accent color
     val activeAccent = accent
     val teRed = Color(0xFFFF2D55) // Still useful for Reset/Stopped indicator
@@ -56,14 +56,14 @@ fun TripTrackerWidget(
     val currentLocation by rememberUpdatedState(location)
 
     var activeMode by rememberSaveable { mutableStateOf("TRIP") } // "TRIP" or "0-100"
-    
+
     // Accel Test state
     var accelState by rememberSaveable { mutableStateOf("READY") } // "READY", "RUNNING", "COMPLETE"
     var accelStartTime by rememberSaveable { mutableLongStateOf(0L) }
     var accelEndTime by rememberSaveable { mutableLongStateOf(0L) }
     var accelTimeDisplay by remember { mutableStateOf("0.00s") }
     var bestAccelTime by rememberSaveable { mutableStateOf<Float?>(null) }
-    
+
     var simSpeed by remember { mutableFloatStateOf(0f) }
     var isSimulating by remember { mutableStateOf(false) }
 
@@ -92,7 +92,7 @@ fun TripTrackerWidget(
         if (activeMode == "0-100" && !isSimulating) {
             val speed = location?.speedMps ?: 0f
             val speedDisplayVal = if (isMetric) speed * 3.6f else speed * 2.23694f
-            
+
             if (accelState == "READY") {
                 if (speedDisplayVal > 0.8f) { // start timer when vehicle moves above 0.8 km/h or mph
                     accelStartTime = android.os.SystemClock.elapsedRealtime()
@@ -248,7 +248,7 @@ fun TripTrackerWidget(
                             modifier = Modifier.padding(bottom = 2.dp)
                         )
                     }
-                    
+
                     // Hired/Time-Off Indicators
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
@@ -337,7 +337,7 @@ fun TripTrackerWidget(
                             )
                         }
                     }
-                    
+
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -366,7 +366,7 @@ fun TripTrackerWidget(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
                     )
-                    
+
                     Row(
                         verticalAlignment = Alignment.Bottom,
                         horizontalArrangement = Arrangement.spacedBy(2.dp)
@@ -396,7 +396,7 @@ fun TripTrackerWidget(
                             modifier = Modifier.padding(bottom = 2.dp)
                         )
                     }
-                    
+
                     // Acceleration Status indicators
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
@@ -471,7 +471,7 @@ fun TripTrackerWidget(
                             )
                         }
                     }
-                    
+
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
                             text = if (accelState == "READY" && !isSimulating) "TAP SPEED TO TEST" else "BEST RECORD",
@@ -606,9 +606,9 @@ private fun TeTactileButton(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "[$label]",
+            text = label,
             color = keyTextColor,
-            fontSize = 7.sp,
+            fontSize = 10.sp,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.7.sp,
