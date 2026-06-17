@@ -22,9 +22,11 @@ fun WeatherWidget(
 ) {
     val contentColor = if (isDayMode) Color(0xFF111111) else MaterialTheme.colorScheme.onBackground
     val subColor     = if (isDayMode) Color(0xFF888888) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
+    val windUnit = if (metric) "KM/H" else "MPH"
 
     Box(modifier = modifier, contentAlignment = Alignment.CenterStart) {
         if (state != null) {
+            val windSpeed = if (metric) state.windspeedKmh else state.windspeedKmh * KMH_TO_MPH
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -46,6 +48,12 @@ fun WeatherWidget(
                     )
                     Text(
                         text = state.conditionLabel.uppercase(),
+                        color = subColor,
+                        fontSize = 7.sp,
+                        letterSpacing = 1.sp
+                    )
+                    Text(
+                        text = "WIND %.0f %s".format(windSpeed, windUnit),
                         color = subColor,
                         fontSize = 7.sp,
                         letterSpacing = 1.sp
@@ -74,3 +82,5 @@ fun WeatherWidget(
         }
     }
 }
+
+private const val KMH_TO_MPH = 0.621371
