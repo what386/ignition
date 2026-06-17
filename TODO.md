@@ -8,9 +8,6 @@
 - [ ] disable fake telemetry
       @created 2026-06-16 15:04
 
-- [ ] make failures visible instead of silent
-      @created 2026-06-16 15:05
-
 - [ ] add tests for pure logic
       @created 2026-06-16 15:05
 
