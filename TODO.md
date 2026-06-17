@@ -5,9 +5,6 @@
 
 ## Tasks
 
-- [ ] disable fake telemetry
-      @created 2026-06-16 15:04
-
 - [ ] add tests for pure logic
       @created 2026-06-16 15:05
 
