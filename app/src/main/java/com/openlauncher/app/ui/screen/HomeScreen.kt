@@ -141,22 +141,26 @@ fun HomeScreen(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(start = 8.dp, top = 6.dp)
+                .padding(start = 24.dp, top = 6.dp)
         )
 
-        HomeClockDate(
+        HomeTimeAndDate(
             textColor = hudText,
-            modifier = Modifier
+            clockModifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = 6.dp),
+            dateModifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(end = 8.dp, top = 6.dp)
+                .padding(end = 24.dp, top = 6.dp)
         )
     }
 }
 
 @Composable
-private fun HomeClockDate(
+private fun HomeTimeAndDate(
     textColor: Color,
-    modifier: Modifier = Modifier
+    clockModifier: Modifier = Modifier,
+    dateModifier: Modifier = Modifier
 ) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     val locale = Locale.getDefault()
@@ -171,10 +175,17 @@ private fun HomeClockDate(
     }
 
     Text(
-        text = "$time   $date",
+        text = time,
         color = textColor.copy(alpha = 0.72f),
         fontSize = 13.sp,
         letterSpacing = 0.8.sp,
-        modifier = modifier
+        modifier = clockModifier
+    )
+    Text(
+        text = date,
+        color = textColor.copy(alpha = 0.72f),
+        fontSize = 13.sp,
+        letterSpacing = 0.8.sp,
+        modifier = dateModifier
     )
 }
