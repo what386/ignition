@@ -125,7 +125,7 @@ fun HomeScreen(
                             isDayMode = isDayMode,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(190.dp)
+                                .height(142.dp)
                         )
                     }
                 }

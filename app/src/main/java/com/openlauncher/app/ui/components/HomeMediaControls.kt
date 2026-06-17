@@ -97,15 +97,18 @@ fun HomeMediaControls(
             Spacer(Modifier.height(20.dp))
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(24.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onPrev, enabled = hasMedia, modifier = Modifier.size(54.dp)) {
+                val sideButtonSize = 54.dp
+                val sideIconSize = 31.dp
+
+                IconButton(onClick = onPrev, enabled = hasMedia, modifier = Modifier.size(sideButtonSize)) {
                     Icon(
                         Icons.Default.SkipPrevious,
                         "Previous",
                         tint = if (hasMedia) textColor else dimColor.copy(alpha = 0.35f),
-                        modifier = Modifier.size(31.dp)
+                        modifier = Modifier.size(sideIconSize)
                     )
                 }
                 IconButton(onClick = onPlayPause, enabled = hasMedia, modifier = Modifier.size(70.dp)) {
@@ -116,12 +119,12 @@ fun HomeMediaControls(
                         modifier = Modifier.size(48.dp)
                     )
                 }
-                IconButton(onClick = onNext, enabled = hasMedia, modifier = Modifier.size(54.dp)) {
+                IconButton(onClick = onNext, enabled = hasMedia, modifier = Modifier.size(sideButtonSize)) {
                     Icon(
                         Icons.Default.SkipNext,
                         "Next",
                         tint = if (hasMedia) textColor else dimColor.copy(alpha = 0.35f),
-                        modifier = Modifier.size(31.dp)
+                        modifier = Modifier.size(sideIconSize)
                     )
                 }
             }

@@ -176,14 +176,14 @@ fun TripTrackerWidget(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 6.dp),
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
+        verticalArrangement = Arrangement.Top
     ) {
         // 1. DYNAMIC MONOCHROME FLAT LCD PANEL
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
+                .height(82.dp)
                 .clip(RoundedCornerShape(6.dp))
                 .background(lcdBg)
                 .drawBehind {
@@ -494,7 +494,7 @@ fun TripTrackerWidget(
             }
         }
 
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(2.dp))
 
         // 2. FLAT MINIMALIST TACTILE BUTTONS
         Row(
