@@ -24,26 +24,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.openlauncher.app.model.WeatherState
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 @Composable
 fun HomePeripheralReadouts(
-    weather: WeatherState?,
     metric: Boolean,
     textColor: Color,
     dimColor: Color,
     modifier: Modifier = Modifier
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val time = SimpleDateFormat("h:mm", Locale.getDefault()).format(Date()).uppercase(Locale.getDefault())
-    val date = SimpleDateFormat("EEE  MMM d", Locale.getDefault()).format(Date()).uppercase(Locale.getDefault())
 
     var systemTelemetry by remember { mutableStateOf(SystemTelemetrySnapshot()) }
     var previousCpuTimes by remember { mutableStateOf<CpuTimes?>(null) }
@@ -62,28 +55,14 @@ fun HomePeripheralReadouts(
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Column(
             horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
-            ReadoutText(
-                label = "WEATHER",
-                value = weather?.let { "${it.temperatureDisplay(metric)}  ${it.conditionLabel.uppercase()}" } ?: "--",
-                textColor = textColor,
-                dimColor = dimColor,
-                horizontalAlignment = Alignment.End,
-                textAlign = TextAlign.End
-            )
-        }
-
-        Column(
-            horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
+            Text("SYSTEM", color = dimColor, fontSize = 7.sp, letterSpacing = 1.6.sp, textAlign = TextAlign.End)
             StatusPair(
                 label = "CPU",
                 value = systemTelemetry.cpuPercent?.let { "%.0f%%".format(it) } ?: "--",
@@ -111,33 +90,6 @@ fun HomePeripheralReadouts(
                 dimColor = dimColor
             )
         }
-
-        Column(
-            horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(3.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(date, color = dimColor, fontSize = 7.sp, letterSpacing = 1.6.sp, textAlign = TextAlign.End)
-            Text(time, color = textColor, fontSize = 18.sp, letterSpacing = 1.sp, textAlign = TextAlign.End)
-        }
-    }
-}
-
-@Composable
-private fun ReadoutText(
-    label: String,
-    value: String,
-    textColor: Color,
-    dimColor: Color,
-    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
-    textAlign: TextAlign = TextAlign.Start
-) {
-    Column(
-        horizontalAlignment = horizontalAlignment,
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        Text(label, color = dimColor, fontSize = 7.sp, letterSpacing = 1.6.sp, textAlign = textAlign)
-        Text(value, color = textColor, fontSize = 13.sp, letterSpacing = 0.8.sp, textAlign = textAlign)
     }
 }
 
@@ -153,8 +105,8 @@ private fun StatusPair(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.Bottom
     ) {
-        Text(label, color = dimColor, fontSize = 7.sp, letterSpacing = 1.4.sp)
-        Text(value, color = textColor, fontSize = 12.sp, letterSpacing = 0.7.sp, textAlign = TextAlign.End)
+        Text(label, color = dimColor, fontSize = 6.5.sp, letterSpacing = 1.2.sp)
+        Text(value, color = textColor, fontSize = 10.5.sp, letterSpacing = 0.5.sp, textAlign = TextAlign.End)
     }
 }
 
