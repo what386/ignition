@@ -617,7 +617,7 @@ private fun TeTactileButton(
         // Flat, elegant minimalist circular keycap
         Box(
             modifier = Modifier
-                .size(26.dp)
+                .size(32.dp)
                 .clip(CircleShape)
                 .background(buttonBg)
                 .clickable(enabled = enabled) { onClick() },
@@ -626,7 +626,7 @@ private fun TeTactileButton(
             // Failsafe flat center indicator
             Box(
                 modifier = Modifier
-                    .size(4.dp)
+                    .size(5.dp)
                     .clip(CircleShape)
                     .background(dotColor)
             )
