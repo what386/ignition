@@ -43,7 +43,6 @@ fun TripTrackerWidget(
     // Safety accents mapped elegantly to the dynamic accent color
     val activeAccent = accent
     val teRed = Color(0xFFFF2D55) // Still useful for Reset/Stopped indicator
-    val teGrey = if (isDayMode) Color(0xFFCCCCCC) else Color(0xFF2E3238)
 
     var isRunning by rememberSaveable { mutableStateOf(false) }
     var driveTimeSeconds by rememberSaveable { mutableLongStateOf(0L) }
@@ -496,16 +495,15 @@ fun TripTrackerWidget(
 
         Spacer(Modifier.height(2.dp))
 
-        // 2. FLAT MINIMALIST TACTILE BUTTONS
+        // 2. COMPACT TACTILE BUTTONS
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Button 1: OPR / RUN styled as a flat dynamic circular cap
             val oprActive = if (activeMode == "0-100") (accelState == "RUNNING" || isSimulating) else isRunning
             TeTactileButton(
-                label = "OPR",
+                label = "RUN",
                 keyColor = activeAccent,
                 active = oprActive,
                 onClick = {
@@ -521,7 +519,6 @@ fun TripTrackerWidget(
                 isDayMode = isDayMode
             )
 
-            // Button 2: RST / RESET
             val canReset = if (activeMode == "0-100") {
                 accelState == "COMPLETE" || bestAccelTime != null
             } else {
@@ -550,25 +547,14 @@ fun TripTrackerWidget(
                 isDayMode = isDayMode
             )
 
-            // Button 3: EXTRAS (Toggles between TRIP info and 0-100 Accel Run)
             TeTactileButton(
-                label = "EXT",
+                label = "MODE",
                 keyColor = activeAccent,
                 active = activeMode == "0-100",
                 enabled = true,
                 onClick = {
                     activeMode = if (activeMode == "TRIP") "0-100" else "TRIP"
                 },
-                isDayMode = isDayMode
-            )
-
-            // Button 4: SET
-            TeTactileButton(
-                label = "SET",
-                keyColor = teGrey,
-                active = false,
-                enabled = false,
-                onClick = {},
                 isDayMode = isDayMode
             )
         }
@@ -584,20 +570,34 @@ private fun TeTactileButton(
     onClick: () -> Unit,
     isDayMode: Boolean
 ) {
-    val printedLabelColor = if (isDayMode) Color(0xFF666666) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground.copy(alpha = 0.35f)
-    
-    val buttonBg = if (!enabled) {
-        Color.Transparent
+    val baseTextColor = if (isDayMode) Color(0xFF666666) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground
+    val printedLabelColor = when {
+        active -> keyColor.copy(alpha = 0.84f)
+        enabled -> baseTextColor.copy(alpha = 0.42f)
+        else -> baseTextColor.copy(alpha = 0.18f)
+    }
+
+    val buttonBrush = if (!enabled) {
+        Brush.radialGradient(
+            colors = listOf(Color.Transparent, Color.Transparent)
+        )
     } else if (active) {
-        keyColor
+        Brush.radialGradient(
+            colors = listOf(
+                keyColor.copy(alpha = 0.92f),
+                keyColor.copy(alpha = 0.52f)
+            )
+        )
     } else {
-        if (isDayMode) Color(0xFFE5E7EB) else Color(0xFF1D2024)
+        val center = if (isDayMode) Color(0xFFE4E7EB) else Color(0xFF2B3037)
+        val edge = if (isDayMode) Color(0xFFC9CED6) else Color(0xFF15191E)
+        Brush.radialGradient(colors = listOf(center, edge))
     }
     
     val dotColor = if (active) {
-        if (isDayMode) Color.White else Color.Black
+        if (isDayMode) Color.White else Color.Black.copy(alpha = 0.78f)
     } else {
-        if (enabled) keyColor else keyColor.copy(alpha = 0.2f)
+        if (enabled) keyColor.copy(alpha = 0.82f) else keyColor.copy(alpha = 0.20f)
     }
 
     Column(
@@ -619,7 +619,7 @@ private fun TeTactileButton(
             modifier = Modifier
                 .size(32.dp)
                 .clip(CircleShape)
-                .background(buttonBg)
+                .background(buttonBrush, CircleShape)
                 .clickable(enabled = enabled) { onClick() },
             contentAlignment = Alignment.Center
         ) {
