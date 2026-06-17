@@ -3,7 +3,6 @@ package com.openlauncher.app.data
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 
-enum class ClockStyle { DIGITAL, ANALOG }
 enum class UnitSystem { METRIC, IMPERIAL }
 enum class AppFont { SYSTEM, JETBRAINS_MONO, SOURCE_CODE_PRO }
 enum class DayNightMode { DARK, LIGHT, AUTO, SYSTEM }
@@ -44,12 +43,9 @@ data class AppSettings(
     val fontBold: Boolean = false,
     val textScale: Float = 1.2f,
     val uiScale: Float = 1.0f,
-    val clockStyle: ClockStyle = ClockStyle.DIGITAL,
     val unitSystem: UnitSystem = UnitSystem.METRIC,
     val appFont: AppFont = AppFont.JETBRAINS_MONO,
     val shortcuts: List<ShortcutConfig> = defaultShortcuts(),
-    val carPlayPackage: String = "",
-    val androidAutoPackage: String = "",
     val useGradient: Boolean = false,
     val gradientEndColor: Int = Color.Black.toArgb(),
     val wallpaperDim: Float = 0.55f,
@@ -57,7 +53,6 @@ data class AppSettings(
     val bottomBarShortcutsRight: Boolean = false,
     val hideSidebarHomeButton: Boolean = false,
     val dayNightMode: DayNightMode = DayNightMode.DARK,
-    val pipAppPackage: String = "",
     // Head unit's radio app — mirrored & controlled via its MediaSession
     val radioPackage: String = "",
     val onboardingCompleted: Boolean = false,

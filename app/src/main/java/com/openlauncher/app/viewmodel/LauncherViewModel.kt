@@ -103,27 +103,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         _shortcutPickerSlot.value = null
     }
 
-    // ── CarPlay / Android Auto picker ─────────────────────────────────────────
-    enum class AppPickerTarget { CARPLAY, ANDROID_AUTO, PIP, RADIO }
+    // ── Radio app picker ──────────────────────────────────────────────────────
+    enum class AppPickerTarget { RADIO }
 
     private val _appPickerTarget = MutableStateFlow<AppPickerTarget?>(null)
-    val carPlayPickerActive: StateFlow<Boolean> = MutableStateFlow(false) // kept for compat
     val appPickerTarget: StateFlow<AppPickerTarget?> = _appPickerTarget
-
-    fun startCarPlayPicker() {
-        _appPickerTarget.value = AppPickerTarget.CARPLAY
-        _nav.value = NavDestination.APP_LIBRARY
-    }
-
-    fun startAndroidAutoPicker() {
-        _appPickerTarget.value = AppPickerTarget.ANDROID_AUTO
-        _nav.value = NavDestination.APP_LIBRARY
-    }
-
-    fun startPipPicker() {
-        _appPickerTarget.value = AppPickerTarget.PIP
-        _nav.value = NavDestination.APP_LIBRARY
-    }
 
     fun startRadioPicker() {
         _appPickerTarget.value = AppPickerTarget.RADIO
@@ -132,9 +116,6 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun assignPickerApp(app: AppInfo) {
         when (_appPickerTarget.value) {
-            AppPickerTarget.CARPLAY      -> updateSettings { copy(carPlayPackage = app.packageName) }
-            AppPickerTarget.ANDROID_AUTO -> updateSettings { copy(androidAutoPackage = app.packageName) }
-            AppPickerTarget.PIP          -> updateSettings { copy(pipAppPackage = app.packageName) }
             AppPickerTarget.RADIO        -> updateSettings { copy(radioPackage = app.packageName) }
             null -> {}
         }
@@ -142,12 +123,9 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         _nav.value = NavDestination.HOME
     }
 
-    fun clearCarPlayApp()      { updateSettings { copy(carPlayPackage = "") } }
-    fun clearAndroidAutoApp()  { updateSettings { copy(androidAutoPackage = "") } }
-    fun clearPipApp()          { updateSettings { copy(pipAppPackage = "") } }
     fun clearRadioApp()        { updateSettings { copy(radioPackage = "") } }
 
-    fun cancelCarPlayPicker() {
+    fun cancelAppPicker() {
         _appPickerTarget.value = null
     }
 

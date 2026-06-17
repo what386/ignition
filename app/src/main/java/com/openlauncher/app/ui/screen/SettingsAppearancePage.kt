@@ -16,7 +16,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.openlauncher.app.data.AppSettings
-import com.openlauncher.app.data.ClockStyle
 import com.openlauncher.app.data.DayNightMode
 import com.openlauncher.app.data.GradientDirection
 import com.openlauncher.app.ui.theme.LocalDayMode
@@ -66,40 +65,6 @@ SettingsSection("Appearance") {
                                 DayNightMode.SYSTEM -> "System"
                             },
                             fontSize  = 9.sp,
-                            letterSpacing = 0.5.sp
-                        )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = accent,
-                        selectedLabelColor     = Color.Black
-                    )
-                )
-            }
-        }
-    }
-
-    SettingsDivider()
-
-    SettingsRow(
-        label    = "Clock Style",
-        sublabel = when (settings.clockStyle) {
-            ClockStyle.DIGITAL -> "Digital"
-            ClockStyle.ANALOG  -> "Analog"
-        },
-        icon     = Icons.Default.Schedule
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            ClockStyle.entries.forEach { style ->
-                FilterChip(
-                    selected = settings.clockStyle == style,
-                    onClick  = { onUpdate { copy(clockStyle = style) } },
-                    label    = {
-                        Text(
-                            text = when (style) {
-                                ClockStyle.DIGITAL -> "Digital"
-                                ClockStyle.ANALOG  -> "Analog"
-                            },
-                            fontSize = 9.sp,
                             letterSpacing = 0.5.sp
                         )
                     },

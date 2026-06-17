@@ -42,14 +42,14 @@ fun AppLibraryScreen(
     isLoading: Boolean,
     isPickerMode: Boolean,
     pickerSlot: Int?,
-    isCarPlayPickerMode: Boolean,
-    carPlayPickerLabel: String = "CHOOSE CARPLAY APP",
+    isAppAssignmentPickerMode: Boolean,
+    appAssignmentPickerLabel: String = "CHOOSE APP",
     accent: Color,
     onAppClick: (AppInfo) -> Unit,
     onAddToSidebar: (AppInfo) -> Unit,
     onUninstall: (AppInfo) -> Unit,
     onPickerSelect: (Int, AppInfo) -> Unit,
-    onCarPlaySelect: (AppInfo) -> Unit,
+    onAppAssignmentSelect: (AppInfo) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isDayMode     = LocalDayMode.current
@@ -61,7 +61,7 @@ fun AppLibraryScreen(
     val fieldTextC    = MaterialTheme.colorScheme.onBackground
     val fieldBorderU  = if (isDayMode) Color(0xFFCCCCCC) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.2f)
 
-    val anyPickerMode = isPickerMode || isCarPlayPickerMode
+    val anyPickerMode = isPickerMode || isAppAssignmentPickerMode
     var query     by remember { mutableStateOf("") }
     var appFilter by remember { mutableStateOf(AppFilter.USER) }
 
@@ -88,7 +88,7 @@ fun AppLibraryScreen(
         ) {
             Text(
                 text          = when {
-                    isCarPlayPickerMode -> carPlayPickerLabel
+                    isAppAssignmentPickerMode -> appAssignmentPickerLabel
                     anyPickerMode       -> "CHOOSE APP"
                     else                -> "APPS"
                 },
@@ -187,7 +187,7 @@ fun AppLibraryScreen(
                     actionsEnabled = !anyPickerMode,
                     onClick = {
                         when {
-                            isCarPlayPickerMode            -> onCarPlaySelect(app)
+                            isAppAssignmentPickerMode      -> onAppAssignmentSelect(app)
                             isPickerMode && pickerSlot != null -> onPickerSelect(pickerSlot, app)
                             else                           -> onAppClick(app)
                         }

@@ -28,13 +28,7 @@ internal fun SettingsSetupPage(
     settings: AppSettings,
     accent: Color,
     onUpdate: (AppSettings.() -> AppSettings) -> Unit,
-    onAssignCarPlay: () -> Unit,
-    onAssignAndroidAuto: () -> Unit,
-    onAssignPip: () -> Unit,
     onAssignRadio: () -> Unit,
-    onClearCarPlay: () -> Unit,
-    onClearAndroidAuto: () -> Unit,
-    onClearPip: () -> Unit,
     onClearRadio: () -> Unit
 ) {
     val context = LocalContext.current
@@ -56,11 +50,6 @@ SettingsSection("Permissions") {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    // canDrawOverlays requires API 23 — on Android 5.x the permission
-    // model doesn't exist, so treat it as granted
-    val canDrawOverlays = remember(permissionRefresh) {
-        android.os.Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(context)
-    }
     val hasLocation = remember(permissionRefresh) {
         androidx.core.content.ContextCompat.checkSelfPermission(
             context, android.Manifest.permission.ACCESS_FINE_LOCATION
@@ -132,26 +121,6 @@ SettingsSection("Permissions") {
             )
         }
     )
-    SettingsDivider()
-    SettingsButton(
-        label    = "Draw Over Other Apps",
-        sublabel = if (canDrawOverlays) "Granted — PIP overlay enabled" else "Required for PIP floating window",
-        icon     = if (canDrawOverlays) Icons.Default.Layers else Icons.Default.LayersClear,
-        accent   = if (canDrawOverlays) accent else Color(0xFF993333),
-        onClick  = {
-            if (android.os.Build.VERSION.SDK_INT >= 23) {
-                runCatching {
-                    context.startActivity(
-                        Intent(
-                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                            Uri.parse("package:${context.packageName}")
-                        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                }
-            }
-        }
-    )
-    SettingsDivider()
     SettingsButton(
         label    = "Location Access",
         sublabel = if (hasLocation) "Granted — GPS, compass & weather active" else "Required for compass, speed & weather",
@@ -299,33 +268,6 @@ SettingsSection("Vehicle") {
 
 // ── Media Apps ───────────────────────────────────────────────────────
 SettingsSection("Media Apps") {
-    AssignableAppRow(
-        label = "CarPlay App",
-        packageName = settings.carPlayPackage,
-        icon = Icons.Default.PhoneAndroid,
-        accent = accent,
-        onAssign = onAssignCarPlay,
-        onClear = onClearCarPlay
-    )
-    SettingsDivider()
-    AssignableAppRow(
-        label = "Android Auto App",
-        packageName = settings.androidAutoPackage,
-        icon = Icons.Default.DirectionsCar,
-        accent = accent,
-        onAssign = onAssignAndroidAuto,
-        onClear = onClearAndroidAuto
-    )
-    SettingsDivider()
-    AssignableAppRow(
-        label = "PIP App",
-        packageName = settings.pipAppPackage,
-        icon = Icons.Default.PictureInPicture,
-        accent = accent,
-        onAssign = onAssignPip,
-        onClear = onClearPip
-    )
-    SettingsDivider()
     AssignableAppRow(
         label = "Radio App",
         packageName = settings.radioPackage,

@@ -155,7 +155,7 @@ class MainActivity : ComponentActivity() {
                                     },
                                     onNavigate    = { dest ->
                                         vm.cancelShortcutPicker()
-                                        vm.cancelCarPlayPicker()
+                                        vm.cancelAppPicker()
                                         vm.exitRearrangeMode()
                                         vm.navigate(dest)
                                     },
@@ -207,19 +207,17 @@ class MainActivity : ComponentActivity() {
                                         isLoading           = appsLoading,
                                         isPickerMode        = pickerSlot != null,
                                         pickerSlot          = pickerSlot,
-                                        isCarPlayPickerMode = appPickerTarget != null,
-                                        carPlayPickerLabel  = when (appPickerTarget) {
-                                            com.openlauncher.app.viewmodel.LauncherViewModel.AppPickerTarget.ANDROID_AUTO -> "CHOOSE ANDROID AUTO APP"
-                                            com.openlauncher.app.viewmodel.LauncherViewModel.AppPickerTarget.PIP          -> "CHOOSE PIP APP"
+                                        isAppAssignmentPickerMode = appPickerTarget != null,
+                                        appAssignmentPickerLabel  = when (appPickerTarget) {
                                             com.openlauncher.app.viewmodel.LauncherViewModel.AppPickerTarget.RADIO        -> "CHOOSE RADIO APP"
-                                            else -> "CHOOSE CARPLAY APP"
+                                            null -> "CHOOSE APP"
                                         },
                                         accent              = accent,
                                         onAppClick          = { app -> vm.launchApp(app.packageName) },
                                         onAddToSidebar      = { app -> vm.addShortcut(app) },
                                         onUninstall         = { app -> vm.requestUninstall(app.packageName) },
                                         onPickerSelect      = { slot, app -> vm.assignShortcut(slot, app) },
-                                        onCarPlaySelect     = { app -> vm.assignPickerApp(app) }
+                                        onAppAssignmentSelect = { app -> vm.assignPickerApp(app) }
                                     )
 
                                     NavDestination.SETTINGS -> SettingsScreen(
@@ -227,13 +225,7 @@ class MainActivity : ComponentActivity() {
                                         accent   = accent,
                                         onUpdate = { block -> vm.updateSettings(block) },
                                         onReset  = { vm.resetSettings() },
-                                        onAssignCarPlay = { vm.startCarPlayPicker() },
-                                        onAssignAndroidAuto = { vm.startAndroidAutoPicker() },
-                                        onAssignPip = { vm.startPipPicker() },
                                         onAssignRadio = { vm.startRadioPicker() },
-                                        onClearCarPlay = { vm.clearCarPlayApp() },
-                                        onClearAndroidAuto = { vm.clearAndroidAutoApp() },
-                                        onClearPip = { vm.clearPipApp() },
                                         onClearRadio = { vm.clearRadioApp() }
                                     )
                                 }

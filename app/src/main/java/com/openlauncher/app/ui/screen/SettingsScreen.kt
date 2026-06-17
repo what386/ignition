@@ -28,13 +28,7 @@ fun SettingsScreen(
     accent: Color,
     onUpdate: (AppSettings.() -> AppSettings) -> Unit,
     onReset: () -> Unit,
-    onAssignCarPlay: () -> Unit,
-    onAssignAndroidAuto: () -> Unit,
-    onAssignPip: () -> Unit,
     onAssignRadio: () -> Unit,
-    onClearCarPlay: () -> Unit,
-    onClearAndroidAuto: () -> Unit,
-    onClearPip: () -> Unit,
     onClearRadio: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -96,13 +90,7 @@ fun SettingsScreen(
                     settings = settings,
                     accent = accent,
                     onUpdate = onUpdate,
-                    onAssignCarPlay = onAssignCarPlay,
-                    onAssignAndroidAuto = onAssignAndroidAuto,
-                    onAssignPip = onAssignPip,
                     onAssignRadio = onAssignRadio,
-                    onClearCarPlay = onClearCarPlay,
-                    onClearAndroidAuto = onClearAndroidAuto,
-                    onClearPip = onClearPip,
                     onClearRadio = onClearRadio
                 )
                 SettingsPage.APPEARANCE -> SettingsAppearancePage(
