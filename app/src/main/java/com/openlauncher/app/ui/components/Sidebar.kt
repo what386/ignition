@@ -41,8 +41,9 @@ import com.openlauncher.app.model.NavDestination
 import com.openlauncher.app.ui.theme.LocalDayMode
 import kotlin.math.roundToInt
 
-private val ICON_SIZE   = 22.dp
-private val SLOT_SIZE   = 52.dp
+private val ICON_SIZE   = 30.dp
+private val SLOT_SIZE   = 64.dp
+private val RAIL_SIZE   = 68.dp
 
 @Composable
 fun Sidebar(
@@ -184,7 +185,7 @@ fun Sidebar(
         Box(
             modifier = modifier
                 .fillMaxWidth()
-                .height(56.dp)
+                .height(RAIL_SIZE)
                 .background(sidebarBg)
         ) {
             BoxWithConstraints(
@@ -243,7 +244,7 @@ fun Sidebar(
     } else {
         Column(
             modifier = modifier
-                .width(56.dp)
+                .width(RAIL_SIZE)
                 .fillMaxHeight()
                 .background(sidebarBg),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -306,15 +307,15 @@ private fun AddShortcutButton(
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(32.dp)
-                .clip(RoundedCornerShape(16.dp))
+                .size(40.dp)
+                .clip(RoundedCornerShape(20.dp))
                 .clickable(onClick = onClick)
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
                 contentDescription = "Add shortcut",
                 tint = iconColor,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
     }
@@ -406,12 +407,12 @@ private fun ShortcutSlot(
             resolvedIcon != null -> {
                 // Cache per icon — every slot recomposes each drag frame, and an
                 // un-remembered toBitmap allocated a fresh bitmap per slot per frame
-                val bmp = remember(resolvedIcon) { resolvedIcon.toBitmap(44, 44) }
+                val bmp = remember(resolvedIcon) { resolvedIcon.toBitmap(56, 56) }
                 Icon(
                     painter            = BitmapPainter(bmp.asImageBitmap()),
                     contentDescription = shortcut.label,
                     tint               = Color.Unspecified,
-                    modifier           = Modifier.size(26.dp)
+                    modifier           = Modifier.size(34.dp)
                 )
             }
             shortcut.isDefault -> {

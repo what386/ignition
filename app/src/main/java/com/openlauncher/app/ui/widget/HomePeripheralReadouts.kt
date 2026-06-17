@@ -75,10 +75,10 @@ fun HomePeripheralReadouts(
 
         Column(
             horizontalAlignment = Alignment.End,
-            verticalArrangement = Arrangement.spacedBy(3.dp),
-            modifier = Modifier.widthIn(min = 150.dp, max = 178.dp)
+            verticalArrangement = Arrangement.spacedBy(5.dp),
+            modifier = Modifier.widthIn(min = 190.dp, max = 220.dp)
         ) {
-            Text("SYSTEM", color = dimColor, fontSize = 7.sp, letterSpacing = 1.6.sp, textAlign = TextAlign.End)
+            Text("SYSTEM", color = dimColor, fontSize = 9.sp, letterSpacing = 1.8.sp, textAlign = TextAlign.End)
             StatusPair(
                 label = "CPU",
                 value = systemTelemetry.cpuPercent?.let { "%.0f%%".format(it) } ?: "--",
@@ -121,8 +121,8 @@ private fun StatusPair(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.Bottom
     ) {
-        Text(label, color = dimColor, fontSize = 6.5.sp, letterSpacing = 1.2.sp)
-        Text(value, color = textColor, fontSize = 10.5.sp, letterSpacing = 0.5.sp, textAlign = TextAlign.End)
+        Text(label, color = dimColor, fontSize = 8.sp, letterSpacing = 1.3.sp)
+        Text(value, color = textColor, fontSize = 13.5.sp, letterSpacing = 0.5.sp, textAlign = TextAlign.End)
     }
 }
 
