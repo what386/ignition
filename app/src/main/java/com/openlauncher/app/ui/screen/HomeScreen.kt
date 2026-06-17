@@ -102,10 +102,10 @@ fun HomeScreen(
                             .widthIn(max = 840.dp)
                     )
 
-                    Spacer(Modifier.width(32.dp))
+                    Spacer(Modifier.width(28.dp))
 
                     Column(
-                        modifier = Modifier.widthIn(min = 330.dp, max = 420.dp),
+                        modifier = Modifier.widthIn(min = 300.dp, max = 360.dp),
                         horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.Center
                     ) {
@@ -125,7 +125,7 @@ fun HomeScreen(
                             isDayMode = isDayMode,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(210.dp)
+                                .height(190.dp)
                         )
                     }
                 }
