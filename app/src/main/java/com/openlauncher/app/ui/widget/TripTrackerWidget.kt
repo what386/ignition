@@ -4,7 +4,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -571,65 +570,49 @@ private fun TeTactileButton(
     isDayMode: Boolean
 ) {
     val baseTextColor = if (isDayMode) Color(0xFF666666) else androidx.compose.material3.MaterialTheme.colorScheme.onBackground
-    val printedLabelColor = when {
+    val keyTextColor = when {
         active -> keyColor.copy(alpha = 0.84f)
-        enabled -> baseTextColor.copy(alpha = 0.42f)
-        else -> baseTextColor.copy(alpha = 0.18f)
+        enabled -> baseTextColor.copy(alpha = 0.56f)
+        else -> baseTextColor.copy(alpha = 0.20f)
     }
 
     val buttonBrush = if (!enabled) {
-        Brush.radialGradient(
-            colors = listOf(Color.Transparent, Color.Transparent)
+        Brush.verticalGradient(
+            colors = listOf(
+                Color.Transparent,
+                Color.Transparent
+            )
         )
     } else if (active) {
-        Brush.radialGradient(
+        Brush.verticalGradient(
             colors = listOf(
-                keyColor.copy(alpha = 0.92f),
-                keyColor.copy(alpha = 0.52f)
+                keyColor.copy(alpha = 0.54f),
+                keyColor.copy(alpha = 0.24f)
             )
         )
     } else {
         val center = if (isDayMode) Color(0xFFE4E7EB) else Color(0xFF2B3037)
         val edge = if (isDayMode) Color(0xFFC9CED6) else Color(0xFF15191E)
-        Brush.radialGradient(colors = listOf(center, edge))
-    }
-    
-    val dotColor = if (active) {
-        if (isDayMode) Color.White else Color.Black.copy(alpha = 0.78f)
-    } else {
-        if (enabled) keyColor.copy(alpha = 0.82f) else keyColor.copy(alpha = 0.20f)
+        Brush.verticalGradient(colors = listOf(center, edge))
     }
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+    Box(
+        modifier = Modifier
+            .width(76.dp)
+            .height(30.dp)
+            .clip(RoundedCornerShape(3.dp))
+            .background(buttonBrush)
+            .clickable(enabled = enabled) { onClick() },
+        contentAlignment = Alignment.Center
     ) {
-        // Monospace printed label above key
         Text(
-            text = label,
-            color = printedLabelColor,
-            fontSize = 6.sp,
+            text = "[$label]",
+            color = keyTextColor,
+            fontSize = 7.sp,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 0.5.sp
+            letterSpacing = 0.7.sp,
+            maxLines = 1
         )
-
-        // Flat, elegant minimalist circular keycap
-        Box(
-            modifier = Modifier
-                .size(32.dp)
-                .clip(CircleShape)
-                .background(buttonBrush, CircleShape)
-                .clickable(enabled = enabled) { onClick() },
-            contentAlignment = Alignment.Center
-        ) {
-            // Failsafe flat center indicator
-            Box(
-                modifier = Modifier
-                    .size(5.dp)
-                    .clip(CircleShape)
-                    .background(dotColor)
-            )
-        }
     }
 }
