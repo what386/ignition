@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.openlauncher.app.data.AppSettings
 import com.openlauncher.app.data.UnitSystem
 import com.openlauncher.app.model.NowPlayingState
+import com.openlauncher.app.model.WeatherState
 import com.openlauncher.app.ui.widget.HomeMediaControls
 import com.openlauncher.app.ui.widget.HomePeripheralReadouts
 import com.openlauncher.app.ui.widget.StatusBarWidget
@@ -23,6 +24,7 @@ fun HomeScreen(
     settings: AppSettings,
     nowPlaying: NowPlayingState?,
     location: LocationData?,
+    weather: WeatherState?,
     bearing: Float,
     isDayMode: Boolean = false,
     onPlayPause: () -> Unit,
@@ -99,10 +101,13 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.Center
                     ) {
                         HomePeripheralReadouts(
+                            weather = weather,
                             metric = settings.unitSystem == UnitSystem.METRIC,
+                            accent = accent,
+                            isDayMode = isDayMode,
                             textColor = hudText,
                             dimColor = hudDim,
-                            modifier = Modifier.widthIn(min = 150.dp, max = 190.dp)
+                            modifier = Modifier.fillMaxWidth()
                         )
 
                         Spacer(Modifier.height(18.dp))

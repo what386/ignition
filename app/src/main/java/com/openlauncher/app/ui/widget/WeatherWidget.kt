@@ -23,29 +23,51 @@ fun WeatherWidget(
     val contentColor = if (isDayMode) Color(0xFF111111) else MaterialTheme.colorScheme.onBackground
     val subColor     = if (isDayMode) Color(0xFF888888) else MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)
 
-    Box(modifier = modifier) {
+    Box(modifier = modifier, contentAlignment = Alignment.CenterStart) {
         if (state != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = state.conditionIcon,
+                    fontSize = 22.sp
+                )
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(1.dp),
+                    horizontalAlignment = Alignment.Start
+                ) {
+                    Text(
+                        text = state.temperatureDisplay(metric),
+                        color = contentColor,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Light,
+                        letterSpacing = 0.8.sp
+                    )
+                    Text(
+                        text = state.conditionLabel.uppercase(),
+                        color = subColor,
+                        fontSize = 7.sp,
+                        letterSpacing = 1.sp
+                    )
+                }
+            }
+        } else {
             Column(
-                modifier            = Modifier.fillMaxSize().padding(start = 14.dp, bottom = 14.dp),
-                verticalArrangement = Arrangement.Bottom,
+                verticalArrangement = Arrangement.spacedBy(1.dp),
                 horizontalAlignment = Alignment.Start
             ) {
                 Text(
-                    text     = state.conditionIcon,
-                    fontSize = 34.sp
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text       = state.temperatureDisplay(metric),
-                    color      = contentColor,
-                    fontSize   = 32.sp,
+                    text = "--",
+                    color = contentColor.copy(alpha = 0.42f),
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Light,
                     letterSpacing = 1.sp
                 )
                 Text(
-                    text          = state.conditionLabel.uppercase(),
-                    color         = subColor,
-                    fontSize      = 9.sp,
+                    text = "WEATHER",
+                    color = subColor,
+                    fontSize = 7.sp,
                     letterSpacing = 1.sp
                 )
             }

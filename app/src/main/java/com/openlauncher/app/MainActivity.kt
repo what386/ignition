@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity() {
             val appsLoading by vm.appsLoading.collectAsStateWithLifecycle()
             val nowPlaying  by vm.nowPlaying.collectAsStateWithLifecycle()
             val location    by vm.location.collectAsStateWithLifecycle()
+            val weather     by vm.weather.collectAsStateWithLifecycle()
             val bearing     by vm.compassBearing.collectAsStateWithLifecycle()
             val isDayModeVM by vm.isDayMode.collectAsStateWithLifecycle()
             val systemIsDark = isSystemInDarkTheme()
@@ -189,6 +190,7 @@ class MainActivity : ComponentActivity() {
                                         settings            = settings,
                                         nowPlaying          = nowPlaying,
                                         location            = location,
+                                        weather             = weather,
                                         bearing             = bearing,
                                         isDayMode           = isDayMode,
                                         onPlayPause         = vm::playPause,

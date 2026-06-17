@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.openlauncher.app.model.WeatherState
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -31,7 +33,10 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun HomePeripheralReadouts(
+    weather: WeatherState?,
     metric: Boolean,
+    accent: Color,
+    isDayMode: Boolean,
     textColor: Color,
     dimColor: Color,
     modifier: Modifier = Modifier
@@ -52,15 +57,23 @@ fun HomePeripheralReadouts(
         }
     }
 
-    Column(
+    Row(
         modifier = modifier,
-        horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top
     ) {
+        WeatherWidget(
+            state = weather,
+            accent = accent,
+            metric = metric,
+            isDayMode = isDayMode,
+            modifier = Modifier.weight(1f)
+        )
+
         Column(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(3.dp),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.widthIn(min = 150.dp, max = 178.dp)
         ) {
             Text("SYSTEM", color = dimColor, fontSize = 7.sp, letterSpacing = 1.6.sp, textAlign = TextAlign.End)
             StatusPair(
