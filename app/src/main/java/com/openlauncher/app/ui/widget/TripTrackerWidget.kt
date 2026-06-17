@@ -58,28 +58,34 @@ fun TripTrackerWidget(
     var activeMode by rememberSaveable { mutableStateOf("TRIP") } // "TRIP" or "0-100"
 
     // Accel Test state
-    var accelState by rememberSaveable { mutableStateOf("READY") } // "READY", "RUNNING", "COMPLETE"
+    var accelState by rememberSaveable { mutableStateOf("READY") } // "READY", "RUNNING", "PAUSED", "COMPLETE"
     var accelStartTime by rememberSaveable { mutableLongStateOf(0L) }
     var accelEndTime by rememberSaveable { mutableLongStateOf(0L) }
+    var accelPausedElapsedMs by rememberSaveable { mutableLongStateOf(0L) }
     var accelTimeDisplay by remember { mutableStateOf("0.00s") }
     var bestAccelTime by rememberSaveable { mutableStateOf<Float?>(null) }
 
     var simSpeed by remember { mutableFloatStateOf(0f) }
     var isSimulating by remember { mutableStateOf(false) }
+    var accelPausedFromSimulation by rememberSaveable { mutableStateOf(false) }
+    var resumeSimulation by remember { mutableStateOf(false) }
 
     val currentSpeedMps = location?.speedMps ?: 0f
-    val speedDisplay = if (isSimulating) simSpeed else (if (isMetric) currentSpeedMps * 3.6f else currentSpeedMps * 2.23694f)
+    val useSimSpeed = isSimulating || (accelState == "PAUSED" && accelPausedFromSimulation)
+    val speedDisplay = if (useSimSpeed) simSpeed else (if (isMetric) currentSpeedMps * 3.6f else currentSpeedMps * 2.23694f)
     val targetSpeed = if (isMetric) 100f else 60f
     val targetSpeedUnit = if (isMetric) "KM/H" else "MPH"
 
     // High precision stopwatch update loop
-    LaunchedEffect(accelState, accelStartTime) {
+    LaunchedEffect(accelState, accelStartTime, accelPausedElapsedMs) {
         if (accelState == "RUNNING") {
             while (accelState == "RUNNING") {
                 val elapsed = android.os.SystemClock.elapsedRealtime() - accelStartTime
                 accelTimeDisplay = "%.2fs".format(elapsed / 1000f)
                 delay(30)
             }
+        } else if (accelState == "PAUSED") {
+            accelTimeDisplay = "%.2fs".format(accelPausedElapsedMs / 1000f)
         } else if (accelState == "COMPLETE") {
             accelTimeDisplay = "%.2fs".format((accelEndTime - accelStartTime) / 1000f)
         } else {
@@ -96,12 +102,16 @@ fun TripTrackerWidget(
             if (accelState == "READY") {
                 if (speedDisplayVal > 0.8f) { // start timer when vehicle moves above 0.8 km/h or mph
                     accelStartTime = android.os.SystemClock.elapsedRealtime()
+                    accelPausedElapsedMs = 0L
+                    accelPausedFromSimulation = false
                     accelState = "RUNNING"
                 }
             } else if (accelState == "RUNNING") {
                 if (speedDisplayVal >= targetSpeed) {
                     accelEndTime = android.os.SystemClock.elapsedRealtime()
                     accelState = "COMPLETE"
+                    accelPausedElapsedMs = 0L
+                    accelPausedFromSimulation = false
                     val finalTime = (accelEndTime - accelStartTime) / 1000f
                     bestAccelTime = if (bestAccelTime == null) finalTime else minOf(bestAccelTime!!, finalTime)
                 }
@@ -112,10 +122,16 @@ fun TripTrackerWidget(
     // Playful local test simulation loop (triggers when tapping speed layout while READY)
     LaunchedEffect(isSimulating) {
         if (isSimulating) {
-            accelStartTime = android.os.SystemClock.elapsedRealtime()
+            val isResume = resumeSimulation
+            resumeSimulation = false
+            if (!isResume) {
+                accelStartTime = android.os.SystemClock.elapsedRealtime()
+                accelPausedElapsedMs = 0L
+                simSpeed = 0f
+            }
             accelState = "RUNNING"
+            accelPausedFromSimulation = true
             val simTarget = if (isMetric) 100f else 60f
-            simSpeed = 0f
             while (simSpeed < simTarget + 5f && isSimulating && accelState == "RUNNING") {
                 delay(30)
                 val elapsed = (android.os.SystemClock.elapsedRealtime() - accelStartTime) / 1000f
@@ -123,14 +139,14 @@ fun TripTrackerWidget(
                 if (simSpeed >= simTarget) {
                     accelEndTime = android.os.SystemClock.elapsedRealtime()
                     accelState = "COMPLETE"
+                    accelPausedElapsedMs = 0L
+                    accelPausedFromSimulation = false
                     val finalTime = (accelEndTime - accelStartTime) / 1000f
                     bestAccelTime = if (bestAccelTime == null) finalTime else minOf(bestAccelTime!!, finalTime)
                     break
                 }
             }
             isSimulating = false
-        } else {
-            simSpeed = 0f
         }
     }
 
@@ -506,10 +522,35 @@ fun TripTrackerWidget(
                 active = oprActive,
                 onClick = {
                     if (activeMode == "0-100") {
-                        isSimulating = false
-                        accelState = "READY"
-                        accelStartTime = 0L
-                        accelEndTime = 0L
+                        val now = android.os.SystemClock.elapsedRealtime()
+                        when {
+                            accelState == "RUNNING" || isSimulating -> {
+                                accelPausedElapsedMs = (now - accelStartTime).coerceAtLeast(0L)
+                                accelTimeDisplay = "%.2fs".format(accelPausedElapsedMs / 1000f)
+                                accelPausedFromSimulation = isSimulating || accelPausedFromSimulation
+                                accelState = "PAUSED"
+                                isSimulating = false
+                            }
+                            accelState == "PAUSED" -> {
+                                accelStartTime = now - accelPausedElapsedMs
+                                accelEndTime = 0L
+                                accelState = "RUNNING"
+                                if (accelPausedFromSimulation) {
+                                    resumeSimulation = true
+                                    isSimulating = true
+                                }
+                            }
+                            else -> {
+                                isSimulating = false
+                                resumeSimulation = false
+                                accelPausedFromSimulation = false
+                                accelPausedElapsedMs = 0L
+                                accelStartTime = 0L
+                                accelEndTime = 0L
+                                simSpeed = 0f
+                                accelState = "READY"
+                            }
+                        }
                     } else {
                         isRunning = !isRunning
                     }
@@ -518,7 +559,7 @@ fun TripTrackerWidget(
             )
 
             val canReset = if (activeMode == "0-100") {
-                accelState == "COMPLETE" || bestAccelTime != null
+                accelState == "COMPLETE" || accelState == "PAUSED" || bestAccelTime != null
             } else {
                 !isRunning && (driveTimeSeconds > 0 || idleTimeSeconds > 0)
             }
@@ -530,9 +571,13 @@ fun TripTrackerWidget(
                 onClick = {
                     if (activeMode == "0-100") {
                         isSimulating = false
+                        resumeSimulation = false
+                        accelPausedFromSimulation = false
                         accelState = "READY"
                         accelStartTime = 0L
                         accelEndTime = 0L
+                        accelPausedElapsedMs = 0L
+                        simSpeed = 0f
                         bestAccelTime = null
                     } else {
                         driveTimeSeconds = 0L

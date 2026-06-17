@@ -162,9 +162,9 @@ fun StripCompass(
             verticalArrangement = Arrangement.spacedBy(1.dp),
             horizontalAlignment = Alignment.Start
         ) {
-            CoordinateText("LAT", location?.let { formatLat(it.latitude) } ?: "--", coordColor)
-            CoordinateText("LON", location?.let { formatLon(it.longitude) } ?: "--", coordColor)
-            CoordinateText("ALT", location?.let { formatAltitude(it.altitude, metric) } ?: "--", coordColor)
+            CoordinateText("LAT:", location?.let { formatLat(it.latitude) } ?: "--", coordColor)
+            CoordinateText("LON:", location?.let { formatLon(it.longitude) } ?: "--", coordColor)
+            CoordinateText("ALT:", location?.let { formatAltitude(it.altitude, metric) } ?: "--", coordColor)
         }
 
         HomeInclinometer(

@@ -130,9 +130,9 @@ fun HomeInclinometer(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(1.dp)
         ) {
-            InclinometerValue("ROLL", "%.1f°".format(displayRoll), textColor)
-            InclinometerValue("PITCH", "%.1f°".format(displayPitch), textColor)
-            InclinometerValue("ACC", location?.let { formatAccuracy(it.accuracy, metric) } ?: "--", textColor)
+            InclinometerValue("ROLL:", "%.1f°".format(displayRoll), textColor)
+            InclinometerValue("PITCH:", "%.1f°".format(displayPitch), textColor)
+            InclinometerValue("ACC:", location?.let { formatAccuracy(it.accuracy, metric) } ?: "--", textColor)
         }
     }
 }
