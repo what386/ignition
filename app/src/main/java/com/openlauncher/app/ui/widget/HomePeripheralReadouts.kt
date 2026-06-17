@@ -1,4 +1,4 @@
-package com.openlauncher.app.ui.components
+package com.openlauncher.app.ui.widget
 
 import android.app.ActivityManager
 import android.content.Context

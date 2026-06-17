@@ -1,4 +1,4 @@
-package com.openlauncher.app.ui.components
+package com.openlauncher.app.ui.widget
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

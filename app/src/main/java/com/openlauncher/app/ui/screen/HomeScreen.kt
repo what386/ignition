@@ -2,32 +2,21 @@ package com.openlauncher.app.ui.screen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.openlauncher.app.data.AppSettings
 import com.openlauncher.app.data.UnitSystem
 import com.openlauncher.app.model.NowPlayingState
-import com.openlauncher.app.ui.components.HomeMediaControls
-import com.openlauncher.app.ui.components.HomePeripheralReadouts
-import com.openlauncher.app.ui.components.StripCompass
+import com.openlauncher.app.ui.widget.HomeMediaControls
+import com.openlauncher.app.ui.widget.HomePeripheralReadouts
+import com.openlauncher.app.ui.widget.StatusBarWidget
+import com.openlauncher.app.ui.widget.StripCompass
 import com.openlauncher.app.ui.widget.TripTrackerWidget
 import com.openlauncher.app.util.LocationData
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import kotlinx.coroutines.delay
 
 @Composable
 fun HomeScreen(
@@ -132,60 +121,10 @@ fun HomeScreen(
             }
         }
 
-        Text(
-            text = settings.vehicleName.ifBlank { "MY CAR" },
-            color = hudText.copy(alpha = 0.72f),
-            fontSize = 13.sp,
-            letterSpacing = 0.8.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(start = 20.dp, top = 10.dp)
-        )
-
-        HomeTimeAndDate(
+        StatusBarWidget(
+            vehicleName = settings.vehicleName,
             textColor = hudText,
-            clockModifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 10.dp),
-            dateModifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(end = 20.dp, top = 10.dp)
+            modifier = Modifier.matchParentSize()
         )
     }
-}
-
-@Composable
-private fun HomeTimeAndDate(
-    textColor: Color,
-    clockModifier: Modifier = Modifier,
-    dateModifier: Modifier = Modifier
-) {
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    val locale = Locale.getDefault()
-    val time = remember(now, locale) { SimpleDateFormat("h:mm", locale).format(Date(now)) }
-    val date = remember(now, locale) { SimpleDateFormat("EEE, MMM d", locale).format(Date(now)) }
-
-    LaunchedEffect(Unit) {
-        while (true) {
-            now = System.currentTimeMillis()
-            delay(1000)
-        }
-    }
-
-    Text(
-        text = time,
-        color = textColor.copy(alpha = 0.72f),
-        fontSize = 13.sp,
-        letterSpacing = 0.8.sp,
-        modifier = clockModifier
-    )
-    Text(
-        text = date,
-        color = textColor.copy(alpha = 0.72f),
-        fontSize = 13.sp,
-        letterSpacing = 0.8.sp,
-        modifier = dateModifier
-    )
 }
