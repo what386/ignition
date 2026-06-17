@@ -88,26 +88,35 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(
+                    HomeMediaControls(
+                        nowPlaying = nowPlaying,
+                        accent = accent,
+                        textColor = hudText,
+                        dimColor = hudDim,
+                        onPlayPause = onPlayPause,
+                        onNext = onNext,
+                        onPrev = onPrev,
+                        onTapNowPlaying = onTapNowPlaying,
                         modifier = Modifier
                             .weight(1f)
-                            .fillMaxHeight()
-                            .widthIn(max = 780.dp),
+                            .widthIn(max = 840.dp)
+                    )
+
+                    Spacer(Modifier.width(32.dp))
+
+                    Column(
+                        modifier = Modifier.widthIn(min = 330.dp, max = 420.dp),
+                        horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        HomeMediaControls(
-                            nowPlaying = nowPlaying,
-                            accent = accent,
+                        HomePeripheralReadouts(
+                            metric = settings.unitSystem == UnitSystem.METRIC,
                             textColor = hudText,
                             dimColor = hudDim,
-                            onPlayPause = onPlayPause,
-                            onNext = onNext,
-                            onPrev = onPrev,
-                            onTapNowPlaying = onTapNowPlaying,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.widthIn(min = 150.dp, max = 190.dp)
                         )
 
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(18.dp))
 
                         TripTrackerWidget(
                             location = location,
@@ -119,15 +128,6 @@ fun HomeScreen(
                                 .height(210.dp)
                         )
                     }
-
-                    Spacer(Modifier.width(28.dp))
-
-                    HomePeripheralReadouts(
-                        metric = settings.unitSystem == UnitSystem.METRIC,
-                        textColor = hudText,
-                        dimColor = hudDim,
-                        modifier = Modifier.widthIn(min = 150.dp, max = 190.dp)
-                    )
                 }
             }
         }
@@ -141,17 +141,17 @@ fun HomeScreen(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(start = 24.dp, top = 6.dp)
+                .padding(start = 20.dp, top = 10.dp)
         )
 
         HomeTimeAndDate(
             textColor = hudText,
             clockModifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 6.dp),
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 10.dp),
             dateModifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(end = 24.dp, top = 6.dp)
+                .padding(end = 20.dp, top = 10.dp)
         )
     }
 }
