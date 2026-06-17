@@ -174,7 +174,7 @@ fun TripTrackerWidget(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
+            .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp),
         verticalArrangement = Arrangement.Top
     ) {
         // 1. DYNAMIC MONOCHROME FLAT LCD PANEL
@@ -202,17 +202,17 @@ fun TripTrackerWidget(
                         x += gap
                     }
                 }
-                .padding(horizontal = 8.dp, vertical = 5.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(horizontal = 4.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             if (activeMode == "TRIP") {
                 // Panel Column 1: Distance Readout
                 Column(
-                    modifier = Modifier.weight(0.38f),
+                    modifier = Modifier.weight(0.36f),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "DISTANCE // DIST",
+                        text = "DIST",
                         color = labelColor,
                         fontSize = 6.sp,
                         fontFamily = FontFamily.Monospace,
@@ -250,7 +250,7 @@ fun TripTrackerWidget(
                     }
 
                     // Hired/Time-Off Indicators
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text(
                             text = "[RUNNING]",
                             color = if (isRunning) activeAccent else dimDisplayColor,
@@ -271,8 +271,7 @@ fun TripTrackerWidget(
                 // Panel Column 2: Drive & Idle Timers
                 Column(
                     modifier = Modifier
-                        .weight(0.30f)
-                        .padding(horizontal = 2.dp),
+                        .weight(0.28f),
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -300,7 +299,7 @@ fun TripTrackerWidget(
                 ) {
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = "AVG SPEED // SPD",
+                            text = "AVG SPD",
                             color = labelColor,
                             fontSize = 6.sp,
                             fontFamily = FontFamily.Monospace,
@@ -355,11 +354,11 @@ fun TripTrackerWidget(
             } else {
                 // ACCEL RUN DISPLAY (0-100 KM/H or 0-60 MPH Speed run)
                 Column(
-                    modifier = Modifier.weight(0.48f),
+                    modifier = Modifier.weight(0.45f),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = if (isMetric) "ACCEL TEST // 0-100" else "ACCEL TEST // 0-60",
+                        text = if (isMetric) "0-100" else "0-60",
                         color = labelColor,
                         fontSize = 6.sp,
                         fontFamily = FontFamily.Monospace,
@@ -398,23 +397,23 @@ fun TripTrackerWidget(
                     }
 
                     // Acceleration Status indicators
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text(
-                            text = "[READY]",
+                            text = "RDY",
                             color = if (accelState == "READY") activeAccent else dimDisplayColor,
                             fontSize = 5.5.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace
                         )
                         Text(
-                            text = "[RUNNING]",
+                            text = "RUN",
                             color = if (accelState == "RUNNING" || isSimulating) Color(0xFFE6A23C) else dimDisplayColor,
                             fontSize = 5.5.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace
                         )
                         Text(
-                            text = "[COMPLETE]",
+                            text = "DONE",
                             color = if (accelState == "COMPLETE") teRed else dimDisplayColor,
                             fontSize = 5.5.sp,
                             fontWeight = FontWeight.Bold,
@@ -434,7 +433,7 @@ fun TripTrackerWidget(
                 ) {
                     Column(horizontalAlignment = Alignment.End) {
                         Text(
-                            text = "SPEED // TARGET %d".format(targetSpeed.toInt()),
+                            text = "TARGET %d".format(targetSpeed.toInt()),
                             color = labelColor,
                             fontSize = 6.sp,
                             fontFamily = FontFamily.Monospace,
@@ -502,7 +501,7 @@ fun TripTrackerWidget(
         ) {
             val oprActive = if (activeMode == "0-100") (accelState == "RUNNING" || isSimulating) else isRunning
             TeTactileButton(
-                label = "RUN",
+                label = if (oprActive) "PAUSE" else "START",
                 keyColor = activeAccent,
                 active = oprActive,
                 onClick = {

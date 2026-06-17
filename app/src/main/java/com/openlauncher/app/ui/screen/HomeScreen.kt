@@ -105,7 +105,7 @@ fun HomeScreen(
                     Spacer(Modifier.width(28.dp))
 
                     Column(
-                        modifier = Modifier.widthIn(min = 300.dp, max = 360.dp),
+                        modifier = Modifier.widthIn(min = 260.dp, max = 310.dp),
                         horizontalAlignment = Alignment.End,
                         verticalArrangement = Arrangement.Center
                     ) {
