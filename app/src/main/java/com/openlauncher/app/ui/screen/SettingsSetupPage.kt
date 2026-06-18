@@ -72,8 +72,8 @@ SettingsSection("Permissions") {
 
     SettingsButton(
         label    = "Set as Default Launcher",
-        sublabel = if (isDefaultLauncher) "Active — Open Launcher is the home app"
-                   else "Required so the head unit boots into Open Launcher",
+        sublabel = if (isDefaultLauncher) "Active — Ignition Launcher is the home app"
+                   else "Required so the head unit boots into Ignition Launcher",
         icon     = Icons.Default.Home,
         accent   = if (isDefaultLauncher) accent else Color(0xFF993333),
         onClick  = {

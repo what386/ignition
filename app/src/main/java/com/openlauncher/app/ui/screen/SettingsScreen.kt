@@ -114,7 +114,7 @@ fun SettingsScreen(
             Spacer(Modifier.height(32.dp))
 
             Text(
-                text = "v0.0.5  ·  Made by David Lam  ·  2026",
+                text = "v0.1.0  ·  Based on openlauncher  ·  2026",
                 color = if (isDayMode) Color(0xFFAAAAAA) else Color(0xFF2A2A2A),
                 fontSize = 10.sp,
                 letterSpacing = 1.sp,
