@@ -1,8 +1,8 @@
-app_id := "com.openlauncher.app"
+app_id := "com.what386.ignition"
 debug_apk := "app/build/outputs/apk/debug/app-debug.apk"
 release_unsigned_apk := "app/build/outputs/apk/release/app-release-unsigned.apk"
 release_apk := "app/build/outputs/apk/release/app-release.apk"
-dist_apk := "dist/openlauncher.apk"
+dist_apk := "dist/ignition.apk"
 
 default:
     just --list

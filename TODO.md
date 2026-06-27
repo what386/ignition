@@ -1,4 +1,4 @@
-# TODO — openlauncher
+# TODO — ignition
 
 @created: 2026-06-16
 @modified: 2026-06-17
@@ -8,12 +8,8 @@
 - [ ] add tests for pure logic
       @created 2026-06-16 15:05
 
-- [ ] rename to ignition
-      @created 2026-06-16 16:21
-
 - [ ] Implement reliable radio support for head unit tuner apps #radio #home
       @created 2026-06-16 21:26
 
 - [ ] consider readding PIP
       @created 2026-06-17 02:10
-

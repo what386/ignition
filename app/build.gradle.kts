@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace  = "com.openlauncher.app"
+    namespace  = "com.what386.ignition"
     compileSdk {
         version = release(36) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId  = "com.openlauncher.app"
+        applicationId  = "com.what386.ignition"
         minSdk         = 21
         targetSdk      = 36
         versionCode    = 6
