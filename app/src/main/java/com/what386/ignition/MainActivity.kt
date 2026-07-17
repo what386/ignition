@@ -10,6 +10,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
@@ -178,7 +179,10 @@ class MainActivity : ComponentActivity() {
                             AnimatedContent(
                                 targetState   = nav,
                                 transitionSpec = {
-                                    fadeIn() togetherWith fadeOut()
+                                    fadeIn(animationSpec = tween(120)) +
+                                        slideInHorizontally(animationSpec = tween(140)) { it / 14 } togetherWith
+                                        fadeOut(animationSpec = tween(90)) +
+                                        slideOutHorizontally(animationSpec = tween(110)) { -it / 18 }
                                 },
                                 modifier = paneModifier,
                                 label    = "pane_transition"
